@@ -20,13 +20,13 @@ Un système fiable réutilise des gestes déjà appris. La jointure vient de pan
 
 Question à expliquer : Quelle notion de Python évitera aujourd’hui une erreur silencieuse ?
 
-## 4. Un résultat correct peut être livré incorrectement — D2
+## 4. Le bon colis chez la mauvaise personne — F1
 
-Même modèle, mauvais ordre de lignes : mauvais fichier.
+Scène fictive. Les objets sont corrects, les destinataires sont inversés.
 
-Une prédiction possède une valeur et un destinataire. Si nous envoyons le score d’un paiement à un autre paiement, le modèle n’a pas changé mais le résultat livré est faux. Ce risque est plus banal qu’une formule compliquée. Nous allons commencer par trois identifiants visibles. Vous pourrez vérifier le résultat sans croire le programme sur parole. Le même contrôle sera ensuite appliqué aux centaines de milliers de lignes du test officiel.
+Le livreur a transporté les bons objets, mais deux personnes reçoivent le colis de l’autre. Personne ne peut conclure que tout va bien parce que le nombre de colis est correct. Une prédiction possède aussi un destinataire. Si nous collons la colonne des scores au mauvais ordre d’identifiants, nous livrons le score d’un paiement à un autre. Le modèle peut être resté identique. Le système est pourtant faux. Nous allons voir l’erreur sur trois lignes, puis contrôler le vrai CSV.
 
-Question à expliquer : La même longueur garantit-elle le bon alignement ?
+Question à expliquer : Le nombre de colis suffit-il à prouver la livraison ?
 
 ## 5. D1 · Lire le choix avant de réentraîner — D1
 
@@ -38,13 +38,13 @@ https://github.com/MathieuDWeill/ai-course-student/blob/main/course/seances/AML_
 
 Question à expliquer : Que faire si decision.json manque ?
 
-## 6. Trois identifiants, deux ordres — D2
+## 6. Lina reçoit la commande de Sam — D2
 
-Exemple fictif : sample 18, 12, 27 ; prédictions 12, 18, 27.
+D2 conserve les identifiants fictifs 18, 12 et 27.
 
-Lisez la table sans calculer de modèle. Le score de douze vaut zéro virgule neuf, celui de dix-huit zéro virgule un et celui de vingt-sept zéro virgule trois. Le sample demande un autre ordre. Copier simplement la colonne conserve les valeurs mais les attache aux mauvaises lignes. Nous devons utiliser la clé id. Une clé dit quelle observation reçoit la valeur, indépendamment de sa position actuelle dans un tableau.
+Nous donnons un visage à nos trois clés : dix-huit est Lina, douze est Sam et vingt-sept est Noé dans cet exemple fictif. L’ordre demandé est Lina, Sam, Noé. Les valeurs arrivent dans l’ordre Sam, Lina, Noé. Copier seulement la colonne échange les deux premières valeurs. La jointure sur id remet chaque score à son destinataire. Vous pouvez vérifier les trois nombres à la main avant de lancer le programme. Le même contrôle ne dépend ensuite plus des prénoms ni du nombre de lignes.
 
-Question à expliquer : Quel score doit suivre l’identifiant 18 ?
+Question à expliquer : Quel score doit suivre id 18 ?
 
 ## 7. D2 · La jointure corrige le destinataire — D2
 
@@ -100,13 +100,13 @@ Le contrat précise les noms de colonnes et leur type. Un booléen signifie vrai
 
 Question à expliquer : Une clé absente et une valeur null sont-elles la même chose ?
 
-## 13. Une unité peut changer le sens sans changer le type — D4
+## 13. 20 euros deviennent 2 000 euros — F2
 
-20 euros et 20 centimes sont deux nombres ; le contrat doit préciser le sens.
+Exemple fictif. Le champ reçoit des centimes que le service lit comme des euros.
 
-Le type informatique ne suffit pas à comprendre une donnée. Le nombre vingt peut représenter un montant, une ancienneté ou un nombre d’actions. Dans cet atelier, nous conservons le sens et l’échelle des colonnes du jeu officiel. Dans un service réel, il faudrait documenter les unités et la disponibilité des variables au moment de la décision. Un nombre techniquement valide dans la mauvaise unité peut produire un résultat absurde sans déclencher d’erreur de Python.
+Je joue le client : votre facture est fausse. Le programme répond pourtant sans erreur. Notre règle pédagogique calcule deux euros de frais fixes, plus un pour cent du montant. Pour un achat de vingt euros, elle donne deux euros vingt. Si le client envoie deux mille centimes et que le service lit deux mille euros, les frais deviennent vingt-deux euros. Le type est resté numérique. Il manque le sens de l’unité. Une validation de type ne détecte pas automatiquement cette erreur. Nous allons calculer les deux résultats dans F2.
 
-Question à expliquer : Une validation de type détecte-t-elle automatiquement une mauvaise unité ?
+Question à expliquer : Pourquoi Python accepte-t-il les deux entrées ?
 
 ## 14. D4 · Une entrée valide donne trois scores — D4
 
@@ -116,13 +116,13 @@ Le fichier exemple contient trois observations déjà disponibles dans le labora
 
 Question à expliquer : Trois observations doivent-elles donner trois scores ?
 
-## 15. D5 · Trois refus attendus — D5
+## 15. Le montant vaut « beaucoup » — D5
 
-Clé absente, clé supplémentaire, texte à la place d’un nombre.
+D5 : une entrée invalide doit recevoir un refus expliqué.
 
-Un test négatif envoie volontairement une entrée invalide. Le résultat attendu est alors un refus compréhensible, pas un score inventé. Ce refus protège le sens du service. Nous modifions des copies des données pour conserver l’exemple correct. Chaque étudiant doit expliquer un cas : quelle règle est rompue et quelle réponse attendre. Un message d’erreur prévu fait partie d’une démonstration réussie. Il ne faut pas le confondre avec une panne inattendue.
+La personne qui appelle notre API écrit beaucoup dans le montant. Nous pouvons sourire, mais les intégrations produisent souvent des incohérences de ce genre : texte, clé absente ou donnée supplémentaire. Le service ne doit pas fabriquer silencieusement une probabilité. Nous testons volontairement une mauvaise entrée et attendons le refus. Chaque groupe choisit un sabotage raisonnable dans une copie, prédit la réponse, puis regarde le contrôle de D5. Nous ne modifions pas l’exemple correct et nous ne supprimons pas le test pour faire disparaître son message.
 
-Question à expliquer : Un refus attendu signifie-t-il que le modèle est cassé ?
+Question à expliquer : Une réponse 422 attendue fait-elle rater la démonstration ?
 
 ## 16. Les catégories nouvelles ne sont pas magiques — D5
 
@@ -132,13 +132,13 @@ Un système peut rencontrer une chaîne de catégorie absente du train. Le pipel
 
 Question à expliquer : Faut-il réentraîner l’encodeur à chaque nouvelle requête ?
 
-## 17. Prédire en mémoire ne prouve pas le rechargement — D6
+## 17. Fermer le notebook change-t-il tout ? — D6
 
-Le notebook peut cacher des objets, des imports ou des transformations déjà présents.
+Le modèle livré doit fonctionner sans vos variables en mémoire.
 
-Si nous sauvegardons le modèle puis continuons à utiliser la variable en mémoire, nous n’avons rien vérifié sur le fichier. Même recharger dans le même notebook peut masquer une dépendance oubliée. Nous allons donc créer un nouveau processus Python. Ce programme devra lire le modèle et un fichier d’entrée, puis écrire les scores. Il n’aura pas accès aux variables de notre noyau. C’est une preuve plus forte de ce que nous avons réellement livré.
+Imaginez que vous partez en vacances et qu’un collègue doit utiliser votre modèle. Il n’a pas votre noyau Jupyter avec les variables déjà calculées. Votre travail consiste à lui donner un chemin qui fonctionne sans cette mémoire cachée. Nous allons simuler ce départ avec un nouveau processus Python. Il devra lire l’entrée et le bundle, puis écrire des scores. Aucun besoin de fermer réellement les applications du cours. Cette petite expérience montre la différence entre un résultat visible et un résultat reproductible.
 
-Question à expliquer : Quel objet le nouveau processus ne doit-il pas réutiliser ?
+Question à expliquer : Quel objet le nouveau processus ne peut-il pas reprendre dans votre noyau ?
 
 ## 18. D6 · Un programme séparé utilise la livraison — D6
 
@@ -169,13 +169,13 @@ assert np.allclose(expected, reloaded["scores"],
 
 Question à expliquer : Pourquoi ne pas simplement dire « les deux listes existent » ?
 
-## 20. Reproduire ailleurs demande plus qu’un fichier — D6
+## 20. Le modèle a oublié sa valise — D6
 
-Code, dépendances, contrat, modèle et instructions vont ensemble.
+Pour voyager, il lui faut son prétraitement, son contrat et ses versions.
 
-Le nouveau processus utilise encore le même ordinateur. Pour transmettre le projet à quelqu’un d’autre, il faut également donner le code utile et les versions, expliquer l’installation et respecter les droits sur les données. Le modèle sérialisé n’est pas une application autonome. Si une bibliothèque manque, le destinataire doit pouvoir comprendre ce qui manque. Une archive livrable réunit donc les fichiers et un chemin de vérification, sans y glisser des données ou des secrets non autorisés.
+Un musicien qui arrive sans son instrument peut connaître parfaitement sa partition et rester incapable de jouer. Un fichier de coefficients peut aussi manquer de ce qui permet de l’utiliser : encodage, imputation, ordre des variables ou architecture. Notre bundle conserve le pipeline complet. Le manifeste décrit ce qui voyage avec lui. La métaphore aide à mémoriser les pièces, mais le contrôle reste concret : un nouveau processus reproduit trois scores à partir des fichiers. La qualité ne repose pas sur une simple déclaration de l’auteur.
 
-Question à expliquer : Un fichier joblib est-il un programme autonome universel ?
+Question à expliquer : Quelle pièce manquante pourrait changer les scores ?
 
 ## 21. D7 · Produire les scores du test officiel — D7
 
@@ -193,13 +193,13 @@ Ces quatre étapes sont souvent confondues. Un fichier peut exister avec le mauv
 
 Question à expliquer : Une soumission acceptée prouve-t-elle l’efficacité en entreprise ?
 
-## 23. Entraîner, servir, recevoir : trois rôles — D8
+## 23. Une appli de films appelle votre service — D8
 
-Le notebook apprend ; le service prédit ; le client envoie une requête.
+Illustration de rôles. Le notebook entraîne, le serveur répond, le client demande.
 
-L’entraînement produit un état de modèle. Le service charge cet état et l’utilise pour les nouvelles entrées. Le client est le programme qui appelle ce service. Dans notre démonstration, nous ne réentraînons pas le modèle à chaque requête. Cela ferait dépendre le résultat du contenu et de l’ordre des appels, en plus de consommer du calcul inutile. Nous gardons le service simple pour rendre son contrat visible.
+Imaginez une application de films sur un téléphone. Elle demande un résultat au service. Ce téléphone est le client, même si son propriétaire est une personne. Le serveur reçoit une requête et utilise une version entraînée. L’entraînement s’est produit auparavant. Il ne recommence pas à chaque clic. Dans notre atelier de fraude, ces rôles restent les mêmes : le client envoie des lignes, le serveur contrôle le contrat et le pipeline produit des scores. Nous utilisons TestClient pour rendre cette interaction testable sans dépendre d’un réseau.
 
-Question à expliquer : Où se déroule le fit dans notre parcours ?
+Question à expliquer : Que déclenche chaque requête dans notre service ?
 
 ## 24. REST, HTTP et FastAPI : le rappel utile — D8
 
@@ -231,13 +231,13 @@ client.post('/predictions', json={'rows': rows})
 
 Question à expliquer : Pourquoi tester d’abord sans serveur réseau ?
 
-## 27. Le refus est une fonctionnalité — D8
+## 27. Essayez de piéger mon API — D8
 
-Réponse invalide → message explicite ; aucune probabilité inventée.
+Une seule modification par entrée, puis une réponse attendue à annoncer.
 
-Le cas invalide nous intéresse autant que le cas normal. Un service qui renvoie toujours quelque chose peut masquer une entrée incorrecte. Notre objectif est d’indiquer clairement la règle rompue. L’utilisateur du service peut alors corriger son programme. Dans un système plus complet, il faudrait aussi décider quels détails d’erreur peuvent être exposés, comment authentifier le client et quoi journaliser. Notre exemple ne résout pas automatiquement ces questions de production.
+Je vous propose de jouer les testeurs. Votre objectif est de trouver une entrée que le contrat doit refuser. Vous annoncez d’abord pourquoi, puis nous vérifions. Une clé en trop, un nombre infini ou un texte dans un montant sont des candidats. L’exercice réussit quand le service répond comme prévu, y compris par un refus. Le professeur garde une entrée valide pour comparer. Nous n’essayons pas de casser le poste du voisin ni d’envoyer des requêtes à un service externe. Tout se passe localement sur la démonstration du cours.
 
-Question à expliquer : Faut-il remplacer un nombre invalide par zéro sans le dire ?
+Question à expliquer : Quelle seule modification faites-vous, et quelle réponse attendez-vous ?
 
 ## 28. Afficher la documentation dans le navigateur — D8
 
@@ -253,21 +253,21 @@ Navigateur : http://127.0.0.1:8006/docs
 
 Question à expliquer : Où doit être exécutée cette commande ?
 
-## 29. Ce que l’API locale ne fournit pas encore — D8
+## 29. « Ça marche sur mon ordinateur » — D8
 
-Authentification, protection réseau, supervision et objectifs de service restent à définir.
+Le collègue doit pouvoir retrouver le résultat avec les fichiers et le guide.
 
-Notre API fonctionne pour la démonstration locale. Elle n’est pas une promesse de production sécurisée et dimensionnée. Il faudrait notamment authentifier les utilisateurs, maîtriser les accès, surveiller la disponibilité et fixer les limites de service. Nous n’allons pas transformer cela en longue liste abstraite : retenez qu’un appel local réussi vérifie un chemin fonctionnel, dans des conditions précises. La fiche modèle et le guide doivent annoncer cette limite pour éviter un usage non prévu.
+Cette phrase est un début de diagnostic, pas la fin de la livraison. Le collègue peut utiliser un mauvais chemin, une autre version de bibliothèque ou un exemple d’entrée incomplet. Nous lui donnons le guide et nous le laissons expliquer les étapes. Chaque difficulté devient une amélioration précise : commande, version ou contrat. L’API locale reste une démonstration. Un usage partagé exigerait aussi des choix d’accès et d’exploitation. Aujourd’hui, la preuve attendue est volontairement limitée et vérifiable.
 
-Question à expliquer : Peut-on exposer ce service tel quel à toute l’entreprise ?
+Question à expliquer : Quelle information manque souvent après cette phrase ?
 
-## 30. Après la livraison, les entrées peuvent changer — D9
+## 30. Les vacances changent le public du cinéma — F3
 
-Plus de valeurs manquantes, nouvelles catégories, échelles différentes…
+Exemple fictif. Deux lots de 100 demandes, sans avis utilisateur reçus.
 
-Un modèle est appris sur un historique. Les entrées reçues ensuite peuvent changer. Un changement peut venir d’une erreur de collecte, d’une nouvelle population ou d’un vrai changement du phénomène. Nous devons donc observer les entrées et comprendre leur provenance. La présence d’un changement ne dit pas automatiquement que le modèle est devenu mauvais. Elle déclenche une vérification, avec des labels lorsqu’ils deviennent disponibles.
+Avant les vacances, nous voyons surtout des demandes de films d’action. Pendant les vacances, davantage de familles demandent des comédies. Le public a changé, mais nous n’avons pas encore leurs avis. Nous pouvons mesurer cette distribution et observer les recommandations. Nous ne pouvons pas encore affirmer que la qualité a baissé. Le vote demande une conclusion précise : un changement d’entrée à vérifier, pas une nouvelle AUC calculée sans labels. F3 rend ces effectifs visibles. Ensuite, D9 illustre un autre décalage, fabriqué sur une variable de notre jeu de fraude.
 
-Question à expliquer : Une dérive d’entrée est-elle déjà une mesure d’AUC ?
+Question à expliquer : Avez-vous déjà la preuve que le modèle est devenu moins bon ?
 
 ## 31. D9 · Un décalage fabriqué pour voir le mécanisme — D9
 
@@ -285,21 +285,21 @@ La moyenne d’une variable est un signal parmi d’autres. Elle peut bouger san
 
 Question à expliquer : Une moyenne stable garantit-elle une qualité stable ?
 
-## 33. D10 · Qui fait quoi après l’alerte ? — D10
+## 33. Le service client appelle : les scores ont changé — D10
 
-Contrôler la source, les unités et le prétraitement avant de changer le modèle.
+Mise en situation. Vérifier la source avant de remplacer le modèle.
 
-Une alerte sans responsable est un bruit de plus. Notre politique nomme l’équipe qui vérifie. La première action consiste à comprendre la source et les données : une unité changée peut expliquer le signal. Ensuite, nous décidons s’il faut revenir à une version approuvée ou préparer une nouvelle expérience. Réentraîner automatiquement sur des données incorrectes peut aggraver le problème. Nous enregistrons la réponse choisie et gardons les preuves.
+Je joue le service client : depuis ce matin, les résultats semblent différents, faites quelque chose. Avant de promettre une nouvelle version, nous demandons ce qui a changé. Les montants arrivent-ils dans la même unité ? Les clés et les catégories sont-elles identiques ? Le prétraitement est-il le bon ? Avons-nous reçu les vrais résultats des cas ? Cette enquête transforme une plainte vague en vérifications concrètes. Nous ouvrons la politique de D10 pour nommer le responsable et la première action. Nous pouvons constater un changement sans inventer une perte de performance.
 
-Question à expliquer : Pourquoi ne pas réentraîner au premier signal ?
+Question à expliquer : Quelle vérification faites-vous en premier, et pourquoi ?
 
-## 34. Le retour arrière doit être préparé — D10
+## 34. Un réentraînement peut apprendre la panne — D10
 
-Recharger une version approuvée et conserver l’historique des décisions.
+Cas fictif. L’entrée a changé d’unité et le modèle reste identique.
 
-Un retour arrière n’est pas une suppression des erreurs du journal. Il consiste à remettre une version connue, avec son modèle, son prétraitement et son contrat. Encore faut-il savoir quelle version était approuvée et comment vérifier son rechargement. Notre test du nouveau processus prépare cette capacité. Dans un vrai système, il faudrait aussi maîtriser le trafic, les requêtes en cours et les effets des décisions déjà prises. Ici, nous documentons le mécanisme sans promettre toute cette infrastructure.
+Revenons aux vingt euros et aux deux mille centimes. Si la panne vient de cette confusion, réentraîner sans corriger le contrat peut apprendre ou masquer la mauvaise représentation. Une alerte doit donc déclencher un diagnostic. Le retour à une version approuvée peut aider dans certains cas, mais il faut aussi vérifier que les entrées de cette version restent cohérentes. Nous conservons les journaux pour expliquer ce qui s’est produit. L’action dépend de la cause, pas d’un réflexe de relancer fit.
 
-Question à expliquer : Que faut-il garder avec l’ancienne version ?
+Question à expliquer : Quel correctif traite vraiment cet incident d’unité ?
 
 ## 35. La fiche modèle explique les limites d’usage — D11
 
@@ -325,13 +325,13 @@ Dire lance le code ne suffit pas. Le destinataire doit connaître la racine de t
 
 Question à expliquer : Quelle différence entre la commande du module et celle d’uvicorn ?
 
-## 38. Revue croisée du paquet — D12
+## 38. L’équipe est partie : ouvrez leur paquet — D12
 
-Le voisin suit le guide, reproduit trois scores et explique un refus.
+Le voisin n’a droit qu’aux fichiers et au guide pour démarrer.
 
-Nous formons des binômes de vérification au sein des trinômes, puis échangeons les rôles. Le destinataire ne doit pas dépendre d’instructions orales improvisées de l’auteur. Il lit la fiche et suit le guide. S’il rencontre un blocage, nous l’écrivons précisément : dépendance, chemin ou contrat. Nous ne copions pas un résultat préfabriqué à la place d’une exécution manquante. Cette étape évalue la livraison, pas seulement la personne qui a écrit le modèle.
+Le groupe auteur garde le silence pendant la première minute. Le voisin ouvre le guide et nomme l’entrée, la commande et la preuve attendue. S’il bloque, nous notons l’information manquante avant d’aider. Ensuite, nous échangeons les rôles. Cette situation ressemble à une passation de projet : la personne qui reçoit doit pouvoir agir sans dépendre de la mémoire de l’auteur. La mission réussit avec trois scores reproduits et un refus expliqué, pas avec une capture d’un ancien résultat.
 
-Question à expliquer : Quel blocage mérite de modifier le guide ?
+Question à expliquer : Quel détail faut-il ajouter au guide pour le prochain destinataire ?
 
 ## 39. Une grille de preuves concrètes — D12
 
@@ -341,13 +341,13 @@ Le notebook rassemble des indicateurs booléens : présence de la décision, fic
 
 Question à expliquer : Tous les voyants vrais prouvent-ils une généralisation universelle ?
 
-## 40. Restitution : une chaîne, une preuve, une limite — D12
+## 40. Conseil de crise : gardez-vous l’appli ? — D12
 
-Expliquer le système plutôt que réciter le nom des bibliothèques.
+Jeu de rôle fictif. Défendre une action avec les preuves disponibles.
 
-Chaque trinôme présente la question, un trajet de données et une preuve de contrôle. Un membre explique les entrées, un autre le modèle et le rechargement, le troisième les sorties et les limites. Puis je pose une question à une personne qui n’a pas expliqué cette partie. Nous cherchons une compréhension partagée. Vous pouvez afficher une sortie ou un fichier, mais vous devez dire ce que cela démontre et ce qui reste inconnu.
+Chaque trinôme présente un incident et une décision : un CSV inversé, une mauvaise unité, un refus d’entrée ou un changement de public sans labels. Un membre joue le client, un autre l’ingénieur et le troisième la personne qui vérifie les preuves. Le client décrit une conséquence concrète. L’ingénieur propose une action. Le vérificateur dit ce que nous savons et ce qui manque. Nous ne récompensons pas la réponse la plus spectaculaire. Nous cherchons une action compatible avec la cause et avec les preuves.
 
-Question à expliquer : Que dire après « mon API répond » ?
+Question à expliquer : Quelle action pouvez-vous défendre sans inventer un résultat absent ?
 
 ## 41. Le bilan individuel du parcours ML
 

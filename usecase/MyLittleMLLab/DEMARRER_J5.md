@@ -55,3 +55,7 @@ Le dossier complet `runs/J5`, notamment `decision.json`. Il contient aussi `comp
 ### Reproduire sur Kaggle
 
 Importer `templates/KAGGLE_AML_05.ipynb` dans un nouveau notebook Kaggle privé. Ajouter les données officielles autorisées, choisir CPU, puis exécuter dans l’ordre. Les deux cellules d’amorçage précèdent les mêmes sections D1 à D12 ; se repérer par leur titre. Attendre un état terminé puis récupérer `MyLittleMLLab/runs/J5`. Comparer les empreintes, les versions et les conditions avant les scores. Aucun token n’est inclus et aucune soumission n’est automatique. Vérifier ouverture et règles au moment de l’usage ; après clôture, ne pas annoncer un classement encore accessible.
+
+## Situations de vie F1 à F3
+
+Les trois situations sont regroupées avant D1 dans le fichier, mais se jouent au fil de la projection, au signal du professeur. Chaque cellule F est indépendante du parcours de compétition. Écrire une prévision, voter ou justifier, puis exécuter. Les valeurs sont fictives et ne sélectionnent aucun modèle du tournoi Kaggle. Les fits du parcours D restent inchangés.

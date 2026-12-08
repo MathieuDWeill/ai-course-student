@@ -12,13 +12,13 @@ La journée alterne des démonstrations courtes et des manipulations guidées. N
 
 Question à expliquer : Quelle trace annonce notre intention avant le calcul ?
 
-## 3. De Python au choix d’expérience
+## 3. On regarde quel film ce soir ?
 
-Données fiables → validation → modèles → apprentissage → décision d’essai
+Scène fictive. Une recommandation doit plaire et arriver à temps.
 
-Dans Python pour la data science, nous avons appris à décrire une ligne et à contrôler les colonnes. J1 et J2 ont ajouté un protocole et une séparation crédible. J3 a comparé plusieurs modèles. J4 a ouvert le calcul du réseau. J5 ne remplace rien : il utilise ces preuves pour décider quoi essayer ensuite. Sans données fiables, une optimisation perfectionnée ne nous sauve pas. Sans séparation, un gain peut simplement être une fuite.
+Imaginez une soirée entre amis. Tout le monde veut un bon film, mais personne ne veut attendre deux minutes devant un écran qui tourne. Une application doit donc faire plusieurs choses : proposer des films pertinents, répondre assez vite et fonctionner avec les moyens disponibles. Aujourd’hui, je vous confie le choix du modèle de cette application. Vous allez voir des scores et des temps, puis défendre une décision. Ensuite, nous appliquerons cette manière de choisir à notre vrai atelier Kaggle. Nous ne prétendons pas reproduire le fonctionnement interne d’une plateforme connue.
 
-Question à expliquer : Quelle règle de J2 gardons-nous ?
+Question à expliquer : Que jugez-vous quand vous dites que la recommandation est bonne ?
 
 ## 4. Rappel : paramètres et hyperparamètres
 
@@ -28,21 +28,21 @@ Un coefficient logistique est appris à partir des données. C est un réglage c
 
 Question à expliquer : C est-il appris automatiquement pendant ce fit ?
 
-## 5. Une proposition testable
+## 5. Votre appli attend le modèle parfait — F1
 
-« Essayons plus gros » ou « Changeons un réglage, mêmes folds » ?
+Exemple fictif. La réponse doit arriver en 50 ms au maximum.
 
-Je vous donne deux propositions. La première demande un modèle plus gros, sans dire ce que signifie mieux. La seconde conserve les mêmes lignes et les mêmes folds, et teste un autre niveau de régularisation avec l’AUC comme critère. La seconde permet de préparer un calcul et une conclusion, y compris négative. Une hypothèse n’a pas besoin d’être compliquée. Elle doit permettre de distinguer ce qui a été essayé de ce qui a été observé.
+Voici trois candidats fictifs pour la démonstration. Rapide répond en quinze millisecondes avec une AUC de zéro virgule quatre-vingt-onze. Précis atteint zéro virgule quatre-vingt-quatorze, mais prend cent quatre-vingts millisecondes. Équilibré atteint zéro virgule quatre-vingt-treize en quarante-cinq millisecondes. Je vous laisse choisir avant de connaître mon avis. Le contrat impose cinquante millisecondes. Écrivez un nom et une raison. Aucun de ces chiffres ne vient de notre tournoi Kaggle. Nous construisons un cas assez petit pour contrôler le choix.
 
-Question à expliquer : Quelle proposition peut-on vérifier sans changer les règles ensuite ?
+Question à expliquer : Quel candidat livrez-vous pour une réponse en moins de 50 ms ?
 
-## 6. L’hypothèse et son risque d’échec — D2
+## 6. La même équipe choisit autrement la nuit — F1
 
-Observation → modification → effet attendu → critère d’arrêt
+Exemple fictif. Le traitement peut maintenant durer plusieurs secondes.
 
-Notre référence est déjà compétitive. Nous testons si un frein différent sur les coefficients améliore le classement. Il est possible que le frein actuel soit déjà adapté. Dans ce cas, l’expérience échoue à améliorer le score, mais elle a réduit une incertitude. Il faut écrire cette conclusion au lieu de multiplier les variantes jusqu’à trouver quelque chose de positif. Le budget nous empêche aussi de transformer une intuition en recherche infinie.
+Je change seulement l’usage. Les recommandations seront préparées pendant la nuit, avant l’arrivée des utilisateurs. Le délai de cinquante millisecondes disparaît pour ce calcul et les trois candidats respectent le nouveau budget de cet exemple. Précis devient alors le choix selon la seule AUC annoncée. Nous n’avons changé ni ses poids ni ses scores. Ce qui a changé est la contrainte. Retenez cette différence : un modèle peut être préférable pour un usage et moins adapté à un autre. Dans notre atelier, nous écrirons la règle avant de lire les résultats.
 
-Question à expliquer : Si la variante perd, avons-nous forcément travaillé pour rien ?
+Question à expliquer : Pourquoi le choix peut-il passer d’Équilibré à Précis ?
 
 ## 7. La question Kaggle de J5 — D1
 
@@ -78,13 +78,13 @@ Un fit est un appel qui entraîne un modèle. Une époque est un passage sur les
 
 Question à expliquer : Quatre candidats sur trois folds représentent combien de fits ?
 
-## 11. Un budget qui semble petit peut durer longtemps — D2
+## 11. Le train part dans quatre heures — D2
 
-Exemple fictif : 12 configurations × 3 folds × 2 seeds.
+Exemple fictif. Votre recherche complète demande 4 h 48 de fits séquentiels.
 
-Calculons avant d’utiliser une machine. Douze configurations multipliées par trois folds puis deux seeds donnent soixante-douze entraînements. Avec quatre minutes par entraînement, cela fait deux cent quatre-vingt-huit minutes, soit quatre heures quarante-huit. C’est un budget séquentiel fictif, qui ne comprend ni les téléchargements ni les erreurs de manipulation. Paralléliser peut réduire le temps écoulé, mais ne supprime pas le travail et peut demander davantage de mémoire.
+Votre ordinateur doit terminer avant votre départ. Douze configurations, trois folds et deux seeds donnent soixante-douze entraînements. À quatre minutes chacun, vous dépassez déjà quatre heures, avant la préparation et les imprévus. Vous devez réduire le plan, pas simplement espérer que tout accélère. Une proposition possible est huit configurations : quarante-huit fits, trois heures douze, avec quarante-huit minutes de marge dans ce scénario. D’autres plans sont défendables s’ils préservent une comparaison utile. Notre vrai tournoi restera borné à quatorze fits avec les tests techniques.
 
-Question à expliquer : Le chiffre 288 comprend-il tout le travail de la journée ?
+Question à expliquer : Quel plan finit avant le départ tout en gardant une comparaison utile ?
 
 ## 12. Le budget réel de l’atelier — D2
 
@@ -102,13 +102,13 @@ Un fichier JSON conserve un petit dictionnaire sous une forme lisible par d’au
 
 Question à expliquer : Pourquoi l’enregistrer avant le tournoi ?
 
-## 14. D3 · Tester le chemin sur 600 lignes — D3
+## 14. Une cuillère avant toute la casserole — D3
 
-Deux modèles ; 100 probabilités à vérifier ; aucun classement de qualité.
+D3 vérifie le chemin technique sur peu de lignes.
 
-Le petit test technique répond à une question simple : le code peut-il apprendre puis produire cent scores finis ? Nous ne prenons pas son score pour décider du meilleur modèle. Les premières lignes ne constituent pas une nouvelle expérience de validation fiable. Ce petit passage sert à détecter une colonne incorrecte, un objet manquant ou une forme inattendue. Une fois le contrat vérifié, nous passons au protocole prévu, sans chercher un résultat flatteur sur ce jouet technique.
+Avant de préparer cinquante repas, un cuisinier vérifie qu’il a les bons ingrédients et que le four fonctionne. Notre petit fit technique joue un rôle comparable : nous voulons voir le code apprendre puis renvoyer cent scores finis. Il ne prouve pas que le modèle plaît à tous les clients ou traite bien les nouveaux cas. L’analogie sert à distinguer un contrôle de fonctionnement et une évaluation. Nous passons ensuite au vrai protocole. Les deux petits fits comptent dans le budget et ne servent pas à choisir le gagnant.
 
-Question à expliquer : Pourquoi ne pas choisir le modèle à cette étape ?
+Question à expliquer : Cent scores corrects dans leur format suffisent-ils à choisir le modèle ?
 
 ## 15. Petit test réussi : ce que cela prouve — D3
 
@@ -118,21 +118,21 @@ Un programme peut terminer sans fournir un modèle utile. Le succès technique s
 
 Question à expliquer : Quel mot manque à « mon modèle marche » ?
 
-## 16. Une prédiction hors fold — D4
+## 16. Le pronostic qui connaît déjà le score — F2
 
-La ligne est prédite par un modèle qui ne l’a pas apprise.
+Exemple fictif. On veut prédire le gagnant avant le coup d’envoi.
 
-Imaginons trois paquets A, B et C. Pour prédire A, nous apprenons sur B et C. Pour prédire B, nous apprenons sur A et C. Pour prédire C, nous apprenons sur A et B. À la fin, chaque ligne a exactement un score obtenu sans être dans le train du modèle correspondant. Le prétraitement est inclus dans ce train. Nous appelons cette collection OOF, ou hors fold. Ce n’est pas un nouveau test final : nous allons l’utiliser pour développer et sélectionner.
+Un club nous donne trois variables : la forme des équipes avant le match, le terrain et le nombre de buts marqués pendant le match à prédire. Le dernier champ rendrait le problème beaucoup plus facile, mais il n’existe pas au moment où le pronostic doit être produit. Une métrique peut devenir impressionnante grâce à cette erreur. Avant d’accuser le modèle, demandons quand chaque information devient disponible. Cette même vigilance s’applique au paiement : une information connue seulement après l’enquête ne peut pas servir à décider au démarrage. Ouvrons ensuite la construction OOF de D4 pour contrôler quelles lignes chaque modèle connaît.
 
-Question à expliquer : Pour prédire A, le prétraitement peut-il être appris sur A ?
+Question à expliquer : Quelle variable faut-il retirer du pronostic avant match ?
 
-## 17. Vérifier la couverture OOF — D4
+## 17. Prédire sans connaître cette copie — D4
 
-Chaque ligne reçoit exactement un score de validation.
+Trois paquets : chaque ligne passe une seule fois en validation.
 
-Le tableau des folds doit couvrir tout le train de développement une seule fois en validation. Si une ligne ne reçoit aucun score, notre colonne OOF est incomplète. Si elle reçoit plusieurs scores écrasés sans le dire, nous ne savons plus ce qu’elle représente. Le notebook compte les passages et vérifie que les identifiants d’entraînement et de validation ne se croisent pas dans un même fold. Ce sont des contrôles de protocole concrets.
+Découpons les lignes en trois paquets A, B et C. Pour prédire A, le modèle apprend sur B et C. Pour prédire B, il apprend sur A et C. Pour prédire C, il apprend sur A et B. Le prétraitement suit le même partage. À la fin, chaque ligne possède un score obtenu par un modèle qui ne l’a pas apprise. Ce sont les prédictions hors fold, ou OOF. Nous pouvons les examiner et les combiner, mais elles restent des données de développement si nous les utilisons pour choisir. Dans D4, le compteur vérifie une seule validation par ligne.
 
-Question à expliquer : Quelle valeur doit avoir le compteur de validation pour chaque ligne ?
+Question à expliquer : Pour prédire A, quelles lignes apprennent le prétraitement ?
 
 ## 18. D4 · Lire les tailles des folds — D4
 
@@ -196,21 +196,21 @@ Prenez un candidat et suivez sa ligne dans les trois folds. N’additionnez pas 
 
 Question à expliquer : Un écart moyen minuscule suffit-il à justifier une livraison plus complexe ?
 
-## 25. Premier verdict : aucune victoire obligatoire — D6
+## 25. Le directeur veut son gros modèle — D6
 
-Une expérience peut éliminer une piste sans produire un meilleur modèle.
+Jeu de rôle. Les résultats locaux gardent la référence devant.
 
-Nous devons accepter un résultat défavorable à notre intuition. Une explication honnête dit : voici le réglage testé, voici le protocole, voici les trois observations et voici la limite. Une mauvaise explication transforme une perte en succès sans preuve, ou relance dix variantes en cachant les neuf premières. Nous gardons les résultats négatifs dans le journal pour éviter de refaire la même recherche. La compétence consiste aussi à savoir s’arrêter.
+Je joue le directeur : nous avons payé une belle machine, je veux donc livrer le modèle le plus compliqué. Votre travail est de me répondre avec une preuve, pas avec votre préférence. Dans notre tournoi, la référence reste devant les variantes. Nous pouvons défendre ce résultat sans prétendre qu’il sera vrai pour tout problème. Il faut nommer les données, les folds, la métrique et les limites. Une expérience utile peut nous éviter de livrer de la complexité. Un étudiant tient le rôle du responsable technique, un autre vérifie les chiffres et le troisième reformule la décision pour le client.
 
-Question à expliquer : Que doit conserver le journal d’une variante qui perd ?
+Question à expliquer : Que répondez-vous au directeur en deux phrases ?
 
-## 26. Deux modèles peuvent se tromper différemment — D7
+## 26. Deux amis, deux erreurs différentes — D7
 
-Exemple fictif : observer les erreurs avant de calculer une moyenne.
+Le jouet D7 combine deux avis sur les mêmes quatre cas.
 
-Nous revenons à quatre lignes seulement. Les deux premières sont normales, les deux dernières frauduleuses. A alerte à tort sur la deuxième ligne ; B sur la première. Ils font donc le même nombre d’erreurs, mais pas sur les mêmes exemples. C’est une raison d’examiner une combinaison, pas une garantie. Si les deux modèles se trompaient de la même façon avec les mêmes scores, une moyenne n’apporterait rien.
+Deux amis peuvent avoir des goûts différents. Leur avis commun peut parfois être utile, mais additionner deux avis ne crée aucune vérité. Nous allons rendre cette idée calculable sur les quatre paiements fictifs de D7. A et B se trompent chacun sur une ligne normale différente. Nous pouvons examiner une moyenne de leurs scores. La preuve attendue porte sur ces quatre lignes. Puis nous reviendrons aux vraies OOF pour vérifier si le mécanisme aide réellement. Gardez cette séparation entre une illustration construite et un résultat évalué.
 
-Question à expliquer : Le nombre d’erreurs suffit-il à mesurer leur complémentarité ?
+Question à expliquer : Pourquoi regarder les lignes des erreurs plutôt que leur seul nombre ?
 
 ## 27. D7 · Moyenne 50/50 sur quatre lignes — D7
 
@@ -228,13 +228,13 @@ Le résultat peut sembler spectaculaire sur quatre lignes. C’est précisément
 
 Question à expliquer : Pourquoi ne pas annoncer déjà que l’ensemble est meilleur ?
 
-## 29. Réutiliser les OOF sans tricher — D8
+## 29. Vous avez appris les goûts du jury — D8
 
-Combiner les scores de lignes non apprises ; garder les poids 50/50 fixés.
+Analogie fictive. Cent variantes jugées sur les mêmes exemples.
 
-Pour une ligne donnée, nous combinons la prédiction OOF de la référence et celle du boosting. Chacune vient d’un modèle entraîné sans cette ligne. Nous n’entraînons pas ici un modèle supplémentaire qui apprendrait des poids. Si nous essayions beaucoup de poids pour retenir celui qui gagne, nous utiliserions cette même validation pour sélectionner davantage de variantes. Le risque de suradaptation au développement augmenterait. Le budget de recherche doit donc compter aussi les décisions prises.
+Imaginez que vous testez cent bandes-annonces devant les mêmes amis et que vous ne gardez que celle qui les convainc. Vous connaissez de mieux en mieux ce petit jury. Cela ne prouve pas que le prochain groupe aura les mêmes réactions. Sélectionner beaucoup de poids sur les mêmes OOF crée un risque analogue : nous choisissons ce qui convient à ce développement. Le coût de calcul d’une moyenne est faible, mais le coût de sélection existe. Aujourd’hui, nous avons annoncé une seule moyenne cinquante-cinquante avant de lire son résultat.
 
-Question à expliquer : Pourquoi ne pas tester cent poids gratuitement ?
+Question à expliquer : Un essai presque gratuit en calcul est-il gratuit en risque de suradaptation ?
 
 ## 30. D8 · Le vrai résultat de la combinaison — D8
 
@@ -260,13 +260,13 @@ Le tableau croisé indique si deux modèles se trompent sur les mêmes lignes au
 
 Question à expliquer : Peut-on remplacer l’AUC par ce tableau sans l’annoncer ?
 
-## 33. Le prix d’un ensemble se paie après la sélection — D9
+## 33. Deux conseillers à chaque clic — D9
 
-Zéro fit pour la moyenne de scores ; deux modèles à réentraîner et à utiliser.
+La moyenne OOF coûte peu à calculer. Le service utilisera deux modèles.
 
-Dans le notebook, nous avons déjà les colonnes OOF. Les moyenner est peu coûteux. Mais pour servir de nouvelles lignes, nous devons disposer des deux modèles entraînés et calculer leurs deux sorties. Il faut donc regarder le coût futur et pas seulement la facilité du calcul de la moyenne aujourd’hui. Un gain minuscule peut ne pas justifier ce coût. Cette décision doit rester liée à l’usage, avec une règle annoncée.
+La moyenne des colonnes existe déjà dans le notebook. C’est rapide parce que les deux modèles ont fait le travail auparavant. Pour conseiller un nouvel utilisateur ou évaluer un nouveau paiement, il faut faire passer l’entrée dans chacun des deux pipelines, puis combiner les résultats. Le modèle supplémentaire a donc un coût à chaque appel et un coût de refit. D9 va mesurer un périmètre précis. Nous ne devons pas attribuer à la moyenne un coût nul simplement parce que la ligne Python est courte.
 
-Question à expliquer : Combien de modèles faut-il garder pour cette moyenne ?
+Question à expliquer : Pourquoi une seule ligne de moyenne peut-elle ralentir le service ?
 
 ## 34. D9 · Mesurer le temps d’inférence — D9
 
@@ -284,13 +284,13 @@ Un tableau de quinze mille probabilités stockées sur huit octets utilise cent 
 
 Question à expliquer : 120 000 octets représentent-ils toute la mémoire du laboratoire ?
 
-## 36. Un gain peut être trop cher pour l’usage
+## 36. La file du service client grandit — F3
 
-Exemple fictif : AUC +0,0002, inférence ×10.
+Exemple fictif. Un agent reçoit 12 demandes/min et en traite 10/min.
 
-Il manque une information avant de dire oui ou non : l’usage. Un calcul de nuit tolère parfois une durée supérieure. Une prédiction interactive peut avoir une limite stricte. Il faut aussi examiner la stabilité du gain et les moyens de retour arrière. Nous ne décidons pas uniquement avec une colonne de score. Dans l’atelier, la règle de classement est fixée pour être reproductible ; cette discussion prépare une règle de livraison plus complète.
+Un service reçoit douze demandes par minute. Avec un traitement complet de six secondes et un seul agent séquentiel, il peut en finir dix par minute. Sans file initiale, vingt demandes restent donc en attente après dix minutes sous ces hypothèses régulières. Une amélioration du modèle qui allonge le traitement peut rendre l’expérience moins bonne. Nous devons regarder le système complet, pas seulement le temps de predict. Les chiffres de ce cas sont fabriqués. Le chronométrage D9 mesure un autre périmètre, que nous avons défini explicitement.
 
-Question à expliquer : Quelle question poser avant d’accepter la variante ?
+Question à expliquer : Combien de demandes s’accumulent en dix minutes ?
 
 ## 37. D10 · Figer le choix — D10
 
@@ -334,13 +334,13 @@ Nous distinguons les fichiers utiles au raisonnement. Les scores par fold expliq
 
 Question à expliquer : Quel fichier J6 utilisera-t-il en premier ?
 
-## 42. Revue croisée : expliquer le voisin — D12
+## 42. Le tribunal des modèles — D12
 
-Un étudiant montre une preuve ; un autre explique ce qu’elle permet de conclure.
+Chaque équipe défend un choix avec une preuve et une limite.
 
-Nous échangeons les rôles. Le propriétaire du notebook choisit un fichier, sans donner immédiatement sa conclusion. Le vérificateur nomme les données et le critère. Le rapporteur dit une phrase de conclusion et une limite. Si quelqu’un ne peut pas expliquer une valeur, nous reprenons cette valeur ensemble plutôt que de passer à un nouveau modèle. Chaque personne doit produire une réponse individuelle à la fin, même si le travail technique a été fait en trinôme.
+Vous avez trois rôles : l’équipe qui propose le modèle, la personne qui paie le calcul et celle qui doit l’utiliser. Chacun prépare une phrase. Le premier cite un résultat par fold. Le deuxième demande le coût et son périmètre. Le troisième demande ce que la prédiction permet de faire. Puis les rôles tournent. Le professeur joue le client qui pose une question concrète. On peut gagner cet échange en conservant la référence si la preuve le justifie. Nous évaluons la qualité de l’explication, pas une préférence pour le plus gros modèle.
 
-Question à expliquer : Quelle preuve changerait votre décision actuelle ?
+Question à expliquer : Quelle preuve vous ferait changer d’avis ?
 
 ## 43. Le billet de sortie individuel
 

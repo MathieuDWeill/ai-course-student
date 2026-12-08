@@ -77,3 +77,7 @@ D6 affiche la commande exacte pour recharger le bundle avec le Python du noteboo
 ## À remettre et à expliquer
 
 Conserver `runs/J6/livraison_J6.zip`, `submission_J6.csv`, la politique de surveillance et le bilan. Le paquet contient le pipeline, le manifeste, l’exemple, les versions, le code utile et la fiche modèle. Aucun dataset brut ni identifiant secret n’y figure. Le CSV reste local ; ne pas confondre création, contrôle, soumission et performance en entreprise.
+
+## Situations de vie F1 à F3
+
+Les trois situations sont regroupées avant D1 dans le fichier, mais se jouent au fil de la projection, au signal du professeur. Chaque cellule F est indépendante du parcours de compétition. Écrire une prévision, voter ou justifier, puis exécuter. Les valeurs sont fictives et ne sélectionnent aucun modèle du tournoi Kaggle. Les fits du parcours D restent inchangés.

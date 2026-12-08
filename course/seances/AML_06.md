@@ -26,3 +26,7 @@ Chaque repère comporte une intention, une prévision, une exécution au signal 
 Les notebooks étudiants ont été exécutés dans des noyaux neufs sur CPU avec les CSV officiels et une limite de 15 000 lignes. Cette vérification locale ne couvre pas tous les PC/Mac ni une authentification ou un calcul distant Kaggle. Aucun score public ni usage en entreprise n’est déduit des résultats locaux.
 
 [Catalogue](../CATALOGUE.md) · [Séance J5](AML_05.md) · [Séance J6](AML_06.md)
+
+## Situations pour comprendre et décider
+
+La projection comprend maintenant des votes, des cas de vie fictifs et des démonstrations F1 à F3, reliés au parcours D1 à D12. Colis inversés, erreur euros/centimes, changement de public au cinéma et tests de l’API locale. Les chiffres de ces cas sont fictifs ; ils ne constituent pas les résultats de la compétition.
