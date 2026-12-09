@@ -1,4 +1,4 @@
-# J5 — Choisir une expérience utile
+# J5 — Vous attendez combien ?
 
 Conception pédagogique : Mathieu Weill.
 
@@ -24,11 +24,11 @@ Une variable décrit une propriété d’une observation, par exemple le montant
 
 Un jeu de données, ou dataset, est un ensemble organisé d’observations que nous utilisons pour un travail précis.
 
-## 2. Le parcours de la journée
+## 2. Trois actes, un choix à défendre
 
-7 heures pédagogiques ; pauses à ajouter selon l’emploi du temps.
+Un récit, des preuves et six missions accompagnées
 
-Nous suivons huit étapes et six missions, avec une décision personnelle avant la discussion. Nous gardons une trace du choix, de sa preuve et de sa limite.
+D’abord, nous choisissons pour un usage réel dans notre scénario. Ensuite, nous construisons une comparaison que nous pouvons défendre. Enfin, nous regardons ce que le choix coûte quand il est utilisé. Les trois actes gardent les étapes du notebook et les six missions.
 
 ### Vocabulaire
 
@@ -38,11 +38,11 @@ Python est le langage de programmation utilisé pour écrire les calculs de nos 
 
 Question à expliquer : Quelle trace annonce notre intention avant le calcul ?
 
-## 3. On regarde quel film ce soir ?
+## 3. Cinquante millisecondes pour décider
 
-Scène fictive. Une recommandation doit plaire et arriver à temps.
+Le délai fictif de notre application de films
 
-Imaginez une soirée entre amis. Tout le monde veut un bon film, mais personne ne veut attendre deux minutes devant un écran qui tourne. Une application doit donc faire plusieurs choses : proposer des films pertinents, répondre assez vite et fonctionner avec les moyens disponibles. Aujourd’hui, je vous confie le choix du modèle de cette application. Vous allez voir des scores et des temps, puis défendre une décision. Ensuite, nous appliquerons cette manière de choisir à notre vrai atelier Kaggle. Nous ne prétendons pas reproduire le fonctionnement interne d’une plateforme connue.
+Cinquante millisecondes. C’est le délai que nous avons choisi pour notre cas fictif. Il ne décrit pas une norme de toutes les applications. Il fixe simplement la règle de notre expérience. La question devient concrète : parmi les solutions qui terminent à temps, laquelle sert le mieux notre objectif ? Nous allons faire ce choix avant de lancer le notebook. Ensuite seulement, nous vérifierons nos raisons.
 
 ### Vocabulaire
 
@@ -58,7 +58,7 @@ Une métrique est une règle de calcul qui résume une propriété. Il faut nomm
 
 Question à expliquer : Que jugez-vous quand vous dites que la recommandation est bonne ?
 
-## 4. Paramètres appris, hyperparamètres choisis
+## 4. Ce que vous choisissez, ce que le modèle apprend
 
 C est fixé avant le calcul. Les coefficients sont appris pendant le fit.
 
@@ -86,7 +86,7 @@ Une catégorie est une modalité comme action ou comédie. Son nom ne définit p
 
 Question à expliquer : C est-il appris automatiquement pendant ce fit ?
 
-## 5. Votre appli attend le modèle parfait — F1
+## 5. Trois candidats pour un seul délai — F1
 
 Exemple fictif. La réponse doit arriver en 50 ms au maximum.
 
@@ -102,11 +102,11 @@ La ROC-AUC mesure le classement des deux classes à partir des scores. En binair
 
 Question à expliquer : Quel candidat choisissez-vous sous une limite de 50 ms ? Écrivez un nom et deux nombres qui le justifient.
 
-## 6. La même équipe choisit autrement la nuit — F1
+## 6. La nuit change la règle — F1
 
-Exemple fictif. Le traitement peut maintenant durer plusieurs secondes.
+Les mêmes scores peuvent conduire à un autre choix
 
-Je change seulement l’usage. Les recommandations seront préparées pendant la nuit, avant l’arrivée des utilisateurs. Le délai de cinquante millisecondes disparaît pour ce calcul et les trois candidats respectent le nouveau budget de cet exemple. Précis devient alors le choix selon la seule AUC annoncée. Nous n’avons changé ni ses poids ni ses scores. Ce qui a changé est la contrainte. Retenez cette différence : un modèle peut être préférable pour un usage et moins adapté à un autre. Dans notre atelier, nous écrirons la règle avant de lire les résultats.
+Nous gardons les mêmes trois modèles et les mêmes scores. Je change une seule chose : le résultat peut être préparé pendant la nuit. Le modèle qui dépassait notre délai immédiat redevient possible dans ce scénario. La qualité des modèles n’a pas changé entre ces deux diapositives. Notre usage a changé. C’est la première idée à garder : annoncer l’usage avant de choisir l’indicateur et le candidat.
 
 ### Vocabulaire
 
@@ -114,7 +114,7 @@ Une moyenne pondérée combine des valeurs selon leur poids. Avec deux poids de 
 
 Question à expliquer : Pourquoi le choix peut-il passer d’Équilibré à Précis ?
 
-## 7. Classer les paiements suspects — D1
+## 7. Quel paiement regarder en premier ? — D1
 
 Exemple fictif : des propriétés en entrée, un score par paiement
 
@@ -136,7 +136,7 @@ Un environnement regroupe Python et les versions de bibliothèques nécessaires.
 
 Question à expliquer : Peut-on appeler le contrôle déjà consulté un test final indépendant ?
 
-## 8. Ouvrir le bon atelier — D1
+## 8. Votre expérience commence ici — D1
 
 GitHub étudiant → AML_05 → kit J5 → notebooks/AML_05_atelier.ipynb
 
@@ -156,7 +156,7 @@ https://github.com/MathieuDWeill/ai-course-student/blob/main/course/seances/AML_
 
 Question à expliquer : Quel repère ouvrez-vous maintenant ?
 
-## 9. Comparer les mêmes données — D1
+## 9. Les mêmes lignes font-elles la même épreuve ? — D1
 
 Une même taille de tableau ne garantit pas les mêmes observations
 
@@ -172,7 +172,7 @@ Un bit est une unité d’information qui peut prendre la valeur zéro ou un. Un
 
 Question à expliquer : La limite de lignes est-elle une métrique de qualité ?
 
-## 10. Apprendre puis prédire — D2
+## 10. Apprendre vient avant prédire — D2
 
 Le fit ajuste le modèle. La prédiction utilise ce modèle appris.
 
@@ -188,11 +188,11 @@ L’inférence applique un modèle déjà entraîné pour produire des sorties. 
 
 Question à expliquer : Quatre candidats sur trois folds représentent combien de fits ?
 
-## 11. Le train part dans quatre heures — D2
+## 11. 72 entraînements avant le départ — D2
 
 Exemple fictif. Votre recherche complète demande 4 h 48 de fits séquentiels.
 
-Votre ordinateur doit terminer avant votre départ. Douze configurations, trois folds et deux seeds donnent soixante-douze entraînements. À quatre minutes chacun, vous dépassez déjà quatre heures, avant la préparation et les imprévus. Vous devez réduire le plan, pas simplement espérer que tout accélère. Une proposition possible est huit configurations : quarante-huit fits, trois heures douze, avec quarante-huit minutes de marge dans ce scénario. D’autres plans sont défendables s’ils préservent une comparaison utile. Notre vrai tournoi restera borné à quatorze fits avec les tests techniques.
+Maintenant, imaginons que le train vous ramène chez vous dans quatre heures. Le calcul a son propre rythme. Il ne sait pas que vous devez partir. Le plan proposé accumule soixante-douze entraînements. À quatre minutes chacun, vous avez déjà dépassé le temps disponible, avant les autres tâches. Votre travail d’ingénieur commence avant le bouton exécuter. Nous allons garder un protocole utile et rendre le plan réalisable.
 
 ### Vocabulaire
 
@@ -200,7 +200,7 @@ Une seed est une graine numérique qui initialise les tirages pseudo-aléatoires
 
 Question à expliquer : Vous avez 240 minutes, dont 30 réservées à la préparation. Gardez 3 folds et 2 seeds. Quel nombre maximal de configurations pouvez-vous tester ?
 
-## 12. Le budget réel de l’atelier — D2
+## 12. Quatorze fits, un plan annoncé — D2
 
 2 fits techniques + 12 fits CV = 14 fits en J5.
 
@@ -212,7 +212,7 @@ Le refit réentraîne le candidat déjà choisi, avec ses réglages figés, sur 
 
 Question à expliquer : Les deux petits fits techniques remplacent-ils la CV ?
 
-## 13. Écrire le plan avant les résultats — D2
+## 13. Avant le résultat, écrire la question — D2
 
 Nous annonçons les candidats, la comparaison et la limite de calcul
 
@@ -226,7 +226,7 @@ Une clé nomme un champ, comme montant. Le schéma décrit les champs attendus e
 
 Question à expliquer : Pourquoi l’enregistrer avant le tournoi ?
 
-## 14. Vérifier une petite portion — D3
+## 14. Le premier essai vérifie le chemin — D3
 
 Le petit test vérifie le fonctionnement du calcul
 
@@ -246,7 +246,7 @@ Un vecteur est une liste ordonnée de nombres. Sa dimension est ici le nombre de
 
 Question à expliquer : Cent scores corrects dans leur format suffisent-ils à choisir le modèle ?
 
-## 15. Petit test réussi : ce que cela prouve — D3
+## 15. Le calcul termine. Et ensuite ? — D3
 
 Deux fits terminés, deux sorties de 100 valeurs ; la généralisation reste à mesurer.
 
@@ -260,15 +260,15 @@ NaN représente une valeur numérique absente ou indéfinie. Un nombre fini excl
 
 Question à expliquer : Quel mot manque à « mon modèle marche » ?
 
-## 16. Une information connue trop tard — F2
+## 16. Le pronostic connaît déjà le résultat — F2
 
 Le pronostic doit partir avant le match
 
-Le trait horizontal représente le temps. À gauche, avant le coup d’envoi, nous connaissons la forme passée et le terrain. Le pronostic doit être envoyé à ce moment. À droite, les buts du match apparaissent pendant le match. Nous ne pouvons pas les faire voyager vers le passé pour fabriquer le pronostic. Une validation avec cette colonne mesurerait un problème différent de celui annoncé.
+Voici un pronostic qui impressionne tout le monde. Il connaît la forme des équipes. Il connaît le terrain. Et il connaît les buts du match qu’il doit prédire. Le chiffre peut être excellent. Pourtant, nous n’avons pas résolu la question posée avant le coup d’envoi. Nous avons laissé entrer une information du futur. Regardez la ligne du temps : la première vérification porte sur le moment où chaque information devient disponible.
 
 Question à expliquer : Quelle variable faut-il retirer du pronostic avant match ?
 
-## 17. Chaque ligne est prédite hors apprentissage — D4
+## 17. Prédire sans avoir appris cette ligne — D4
 
 Trois paquets. À chaque passage, le paquet orange reste à prédire.
 
@@ -282,7 +282,7 @@ OOF signifie hors fold : chaque score est produit par un modèle et ses transfor
 
 Question à expliquer : Pour chaque dossier, indiquez si le score peut être conservé comme prédiction OOF dans ce partage.
 
-## 18. D4 · Lire les tailles des folds — D4
+## 18. Trois paquets de validation — D4
 
 Le compteur vaut 1 partout ; les trois validations contiennent les deux classes.
 
@@ -296,7 +296,7 @@ La stratification cherche à conserver des proportions de classes proches dans l
 
 Question à expliquer : La stratification prouve-t-elle que le split est adapté au futur ?
 
-## 19. Quatre candidats, des questions séparées — D5
+## 19. Quatre candidats, quatre questions — D5
 
 Trois niveaux de régularisation et le boosting déjà connu.
 
@@ -304,7 +304,7 @@ Nous n’essayons pas simultanément une nouvelle architecture, un nouveau split
 
 Question à expliquer : Quelle comparaison isole ici le changement de C ?
 
-## 20. C règle la force de régularisation — D5
+## 20. C règle la force du frein — D5
 
 Dans notre logistique, petit C impose une pénalisation plus forte
 
@@ -316,7 +316,7 @@ La pénalisation L2 ajoute au coût d’apprentissage un terme fondé sur la som
 
 Question à expliquer : C=0,01 impose-t-il plus ou moins de régularisation que C=0,1 ?
 
-## 21. D5 · Lancer une seule fois le tournoi — D5
+## 21. Lancer le tournoi prévu — D5
 
 12 fits CV ; pipeline appris séparément dans chaque fold.
 
@@ -336,11 +336,11 @@ display(summary(scores))
 
 Question à expliquer : Pourquoi recréer le modèle pour chaque fold ?
 
-## 22. Le résultat local du tournoi — D5
+## 22. La référence reste devant — D5
 
 Valeurs de la vérification CPU, profil 15 000 lignes ; vos durées peuvent varier.
 
-Nous lisons d’abord les noms et l’axe. La référence reste devant dans cette exécution. La régularisation plus faible est proche, la plus forte est moins bonne et le boosting est derrière. Ce résultat ne rend pas le boosting mauvais partout. Il répond à notre problème, notre représentation et notre budget. Nous conservons la précision des chiffres dans le tableau, mais nous n’inventons pas de certitude à partir d’un petit écart moyen.
+Nous avons annoncé le plan. Nous avons conservé les lignes et les folds. Nous avons laissé les modèles apprendre. Voici le résultat de notre exécution locale de référence : la solution de départ reste devant.  Ce résultat peut paraître moins spectaculaire qu’un nouveau vainqueur. Il permet pourtant une décision utile : nous pouvons éviter de livrer une variante qui n’a pas gagné la comparaison prévue.
 
 ### Vocabulaire
 
@@ -348,7 +348,7 @@ Un seuil est une limite qui transforme un score en décision. Avec un seuil de 0
 
 Question à expliquer : Quel candidat apporte ici le meilleur classement moyen ?
 
-## 23. D6 · Ouvrir la moyenne — D6
+## 23. Une moyenne cache trois histoires — D6
 
 Trois folds → trois comparaisons, pas une promesse.
 
@@ -360,23 +360,23 @@ La dispersion décrit l’étalement des valeurs. Un intervalle de confiance dem
 
 Question à expliquer : Que signifie un écart de −0,01 à la référence ?
 
-## 24. Comparer une différence à la fois — D6
+## 24. Regarder chaque écart — D6
 
-D6 affiche aussi les écarts à la référence pour chaque fold.
+Les écarts comptent autant que la moyenne
 
 Prenez un candidat et suivez sa ligne dans les trois folds. N’additionnez pas directement des pourcentages d’erreurs et des points d’AUC : ce ne sont pas les mêmes quantités. Demandez-vous si le changement va dans le même sens et s’il vaut la complexité ajoutée. La décision peut aussi dépendre d’une contrainte de temps, mais nous devons la mesurer et annoncer la règle. Nous ne changeons pas la règle après lecture pour favoriser un candidat.
 
 Question à expliquer : Un écart moyen minuscule suffit-il à justifier une livraison plus complexe ?
 
-## 25. Le directeur veut son gros modèle — D6
+## 25. Le sponsor veut le gros modèle — D6
 
-Jeu de rôle. Les résultats locaux gardent la référence devant.
+Mission 4 : répondez au sponsor avec une preuve
 
-Je joue le directeur : nous avons payé une belle machine, je veux donc livrer le modèle le plus compliqué. Votre travail est de me répondre avec une preuve, pas avec votre préférence. Dans notre tournoi, la référence reste devant les variantes. Nous pouvons défendre ce résultat sans prétendre qu’il sera vrai pour tout problème. Il faut nommer les données, les folds, la métrique et les limites. Une expérience utile peut nous éviter de livrer de la complexité. Un étudiant tient le rôle du responsable technique, un autre vérifie les chiffres et le troisième reformule la décision pour le client.
+Je vais maintenant jouer le sponsor. J’ai payé une belle machine, j’aimerais voir un modèle impressionnant. Votre rôle consiste à me répondre avec les résultats que nous venons de lire. Vous avez le droit de conserver la référence. Vous devez aussi me dire jusqu’où votre preuve s’applique. La mission commence par une réponse personnelle, puis vous préparerez votre justification à trois.
 
 Question à expliquer : Le sponsor veut le boosting parce qu’il paraît plus avancé. Répondez en deux phrases : une décision et une preuve avec une limite.
 
-## 26. Deux amis, deux erreurs différentes — D7
+## 26. Deux avis peuvent corriger des erreurs différentes — D7
 
 Le jouet D7 combine deux avis sur les mêmes quatre cas.
 
@@ -388,7 +388,7 @@ Un faux positif est un cas normal annoncé positif au seuil choisi. Il peut déc
 
 Question à expliquer : Pourquoi regarder les lignes des erreurs plutôt que leur seul nombre ?
 
-## 27. D7 · Moyenne 50/50 sur quatre lignes — D7
+## 27. Quatre lignes pour comprendre la moyenne — D7
 
 Même poids pour A et B ; le seuil reste une décision distincte.
 
@@ -396,15 +396,15 @@ Pour la première ligne, zéro virgule un plus zéro virgule sept, divisé par d
 
 Question à expliquer : La moyenne du deuxième exemple vaut-elle 0,9 ?
 
-## 28. Ce que le jouet prouve et ne prouve pas — D7
+## 28. Le jouet a zéro erreur — D7
 
 Au seuil 0,5 : A fait 1 erreur, B fait 1 erreur, la moyenne 0 dans ce jouet.
 
-Le résultat peut sembler spectaculaire sur quatre lignes. C’est précisément pour cela qu’il faut préciser le contexte. Nous avons construit ces valeurs pour montrer un mécanisme. Elles ne démontrent pas qu’une moyenne gagnera sur des milliers de paiements ni sur la compétition. La bonne transition consiste à garder l’idée, à fixer les poids avant la mesure et à appliquer le même protocole aux vraies données. L’illustration explique ; la validation compare.
+Sur quatre lignes fabriquées, la moyenne corrige les erreurs des deux modèles. Le mécanisme est clair et le résultat est séduisant. C’est le moment où nous pourrions nous raconter une histoire trop vite. Nous avons construit ce petit exemple pour comprendre une possibilité. Il nous reste à vérifier si cette possibilité aide sur les vraies observations du tournoi. Gardez cette attente avant la diapositive suivante.
 
 Question à expliquer : Pourquoi ne pas annoncer déjà que l’ensemble est meilleur ?
 
-## 29. Choisir souvent sur le même jury — D8
+## 29. Le jury finit par devenir familier — D8
 
 Une validation réutilisée apprend aussi à guider nos choix
 
@@ -416,15 +416,15 @@ Le surapprentissage est une adaptation aux particularités des exemples utilisé
 
 Question à expliquer : Un essai presque gratuit en calcul est-il gratuit en risque de suradaptation ?
 
-## 30. D8 · Le vrai résultat de la combinaison — D8
+## 30. Le gain du jouet disparaît sur les vraies données — D8
 
 La moyenne 50/50 est un cinquième candidat ; elle n’ajoute aucun fit.
 
-Nous retrouvons les vraies observations de compétition. La moyenne ne dépasse pas la référence dans cette vérification. Le contraste avec le jouet est utile : il montre qu’un mécanisme plausible n’est pas une promesse de gain. Nous pouvons abandonner cet ensemble précis sans conclure que tous les ensembles sont inutiles. Les poids, les représentations et les données changeraient la question ; ils demanderaient un autre plan d’expérience.
+Nous revenons aux données de la compétition et au protocole annoncé. La moyenne fixe ne dépasse pas la référence dans cette exécution. Le contraste avec le jouet est utile. Une explication plausible nous donne une hypothèse. La validation nous aide à décider pour ce candidat précis. Nous pouvons garder l’idée générale des ensembles et abandonner cette combinaison particulière.
 
 Question à expliquer : L’absence de gain signifie-t-elle que le code est faux ?
 
-## 31. Deux façons de résumer les scores — D8
+## 31. Deux calculs, deux résumés — D8
 
 La règle de sélection reste la moyenne des AUC par fold
 
@@ -432,7 +432,7 @@ La première ligne calcule une AUC séparément dans chaque paquet, puis fait la
 
 Question à expliquer : Quel nombre doit décider dans cet atelier ?
 
-## 32. Bien classer et bien décider — D8
+## 32. Bien classer ne fixe pas le seuil — D8
 
 Exemple fictif : une fraude à 0,4 et un paiement normal à 0,3
 
@@ -444,7 +444,7 @@ Un faux négatif est un cas réellement positif que la décision au seuil annonc
 
 Question à expliquer : Peut-on remplacer l’AUC par ce tableau sans l’annoncer ?
 
-## 33. Deux modèles pour une nouvelle entrée — D9
+## 33. Deux modèles travaillent à chaque appel — D9
 
 La moyenne de scores déjà calculés ne refait aucun fit
 
@@ -456,11 +456,11 @@ La médiane est la valeur du milieu après avoir trié les mesures. Avec cinq du
 
 Question à expliquer : Pourquoi une seule ligne de moyenne peut-elle ralentir le service ?
 
-## 34. D9 · Mesurer le temps d’inférence — D9
+## 34. Le coût revient à chaque appel — D9
 
 1 000 lignes, un passage de préparation, cinq répétitions ; médiane locale.
 
-Nous chronométrons une opération précise sur cette machine. Un passage préalable limite l’effet du premier appel, puis nous prenons cinq mesures et leur médiane. La médiane est la valeur au milieu des mesures triées. Elle réduit l’influence d’un passage exceptionnellement lent, sans supprimer toutes les variations. Ce temps inclut ici le prétraitement et les prédictions des pipelines utilisés. Il ne mesure ni le réseau Internet ni une API distante.
+Un résultat de notebook peut donner l’impression qu’une moyenne ne coûte presque rien : les deux colonnes sont déjà là. Pour un nouvel appel, il faut pourtant produire les deux scores avant de les combiner. Ce travail revient à chaque demande. Nous allons mesurer un périmètre précis sur cette machine, et éviter de transformer ce temps local en promesse sur tout un service.
 
 ### Vocabulaire
 
@@ -470,7 +470,7 @@ Une API est une interface qui définit comment un programme peut demander une op
 
 Question à expliquer : Peut-on comparer cette durée à celle d’un autre PC sans contexte ?
 
-## 35. Une colonne de scores ne fait pas toute la RAM — D9
+## 35. Ces octets n’occupent qu’une colonne — D9
 
 15 000 valeurs × 8 octets = 120 000 octets pour cette colonne
 
@@ -484,7 +484,7 @@ Dans un échange informatique, le client envoie une demande et le serveur la tra
 
 Question à expliquer : 120 000 octets représentent-ils toute la mémoire du laboratoire ?
 
-## 36. Les demandes arrivent plus vite que le service — F3
+## 36. La file grandit pendant que le modèle calcule — F3
 
 Exemple fictif : 12 arrivées/minute, capacité de 10/minute
 
@@ -496,7 +496,7 @@ Le débit est le nombre de demandes terminées par unité de temps. Une file d�
 
 Question à expliquer : Douze demandes arrivent par minute. Un seul agent travaille six secondes par demande. Combien restent en attente après dix minutes ?
 
-## 37. D10 · Figer le choix — D10
+## 37. Arrêter les choix pour cette version — D10
 
 Le nom, les membres, les poids, le protocole et les limites vont dans decision.json.
 
@@ -504,15 +504,15 @@ Figer ne veut pas dire que le modèle sera bon pour toujours. Cela signifie que 
 
 Question à expliquer : Le fichier decision.json contient-il déjà le modèle entraîné de livraison ?
 
-## 38. Choisir sur la CV change le statut de la CV — D10
+## 38. Choisir influence la mesure — D10
 
-Le meilleur score observé sert à choisir ; il ne devient pas un test final neuf.
+Son résultat garde le statut d’un résultat de développement
 
-Nous avons regardé plusieurs candidats sur les mêmes folds. Le candidat retenu a été choisi en partie parce qu’il y réussit bien. Réutiliser ces mêmes résultats comme une estimation parfaitement indépendante serait trop optimiste. La bonne formulation parle d’un résultat de développement. Une évaluation finale distincte se prépare avant la sélection et selon l’usage. Dans ce cours, nous n’inventons pas un nouveau jeu vierge après avoir déjà consulté le contrôle.
+Nous avons regardé les résultats pour choisir. Cette phrase paraît évidente, mais elle change le sens de la preuve. La solution retenue a bénéficié du fait que nous avons comparé plusieurs candidats sur ce développement. Nous pouvons annoncer ce résultat de sélection. Une estimation indépendante demanderait une évaluation préparée pour cet objectif. Changer le titre du fichier ne rend pas les observations neuves.
 
 Question à expliquer : La validation croisée devient-elle indépendante parce qu’elle a trois folds ?
 
-## 39. D11 · Reproduire sur Kaggle — D11
+## 39. Changer de machine, garder le protocole — D11
 
 Même code, mêmes entrées, mêmes folds, mêmes réglages ; calcul CPU déclaré.
 
@@ -528,7 +528,7 @@ Un token d’accès est un secret qui autorise une connexion à un service. Il r
 
 Question à expliquer : Le matériel distant garantit-il un meilleur score ?
 
-## 40. Le transfert, une étape à constater — D11
+## 40. Le calcul distant doit laisser des traces — D11
 
 Importer templates/KAGGLE_AML_05.ipynb, ajouter les données, exécuter puis récupérer les sorties.
 
@@ -538,7 +538,7 @@ https://github.com/MathieuDWeill/ai-course-student/blob/main/usecase/MyLittleMLL
 
 Question à expliquer : Qu’est-ce qui prouve qu’un run distant a terminé ?
 
-## 41. D12 · Retrouver les preuves — D12
+## 41. Ce qui permet de défendre le résultat — D12
 
 Le dossier runs/J5 rassemble les sorties ; les données officielles ne vont pas sur GitHub public.
 
@@ -546,26 +546,26 @@ Nous distinguons les fichiers utiles au raisonnement. Les scores par fold expliq
 
 Question à expliquer : Quel fichier J6 utilisera-t-il en premier ?
 
-## 42. Le tribunal des modèles — D12
+## 42. Convaincre avec une preuve — D12
 
-Chaque équipe défend un choix avec une preuve et une limite.
+Mission 6 : le comité examine quatre demandes
 
 Vous avez trois rôles : l’équipe qui propose le modèle, la personne qui paie le calcul et celle qui doit l’utiliser. Chacun prépare une phrase. Le premier cite un résultat par fold. Le deuxième demande le coût et son périmètre. Le troisième demande ce que la prédiction permet de faire. Puis les rôles tournent. Le professeur joue le client qui pose une question concrète. On peut gagner cet échange en conservant la référence si la preuve le justifie. Nous évaluons la qualité de l’explication, pas une préférence pour le plus gros modèle.
 
 Question à expliquer : Chaque trinôme reçoit une demande. Préparez une décision, sa preuve et une limite. Les trois membres parlent lors de la restitution.
 
-## 43. Le billet de sortie individuel
+## 43. Votre choix tient-il en trois phrases ?
 
-Hypothèse · budget · preuve · limite · prochaine décision
+Une trace individuelle avant la prochaine étape
 
 Écrivez cinq phrases courtes, avec les mots de votre résultat. Ne racontez pas tous les détails du code. Dites ce que vous avez voulu tester, combien de fits ont été réalisés, ce que le tableau montre, ce qu’il ne montre pas et ce que vous conservez pour J6. Nous relisons deux réponses et chacun corrige la sienne. Cela vérifie la compréhension individuelle, pas seulement la présence d’un notebook exécuté.
 
 Question à expliquer : Peut-on écrire un score Kaggle public dans ce billet ?
 
-## 44. J5 choisit, J6 prépare la livraison — D12
+## 44. Quelle preuve défend votre choix ? — D12
 
-La décision enregistrée devient l’entrée de la séance suivante
+J6 : transmettre le choix et vérifier son utilisation
 
-Le papier de gauche contient la décision de J5. La flèche indique que J6 la lit sans relancer le tournoi. Le modèle au centre sera réentraîné avec les réglages choisis. Le paquet de droite représente la livraison et ses contrôles. Chaque fichier transmet une preuve et un choix. Le dessin relie les séances : nous construisons un seul chemin qui va du problème jusqu’à une utilisation vérifiée.
+Revenons à notre personne qui attend son film. Au début, nous aurions pu choisir le plus grand score du tableau. Maintenant, nous demandons à quel usage il répond, sur quelles lignes il a été comparé et ce qu’il coûte. Nous savons aussi conserver une référence quand les essais ne justifient pas de la remplacer. Gardez votre choix, sa preuve et sa limite. Dans J6, nous allons vérifier si quelqu’un d’autre peut réellement utiliser ce que nous avons choisi.
 
 Question à expliquer : Quelle est la première action de J6 ?

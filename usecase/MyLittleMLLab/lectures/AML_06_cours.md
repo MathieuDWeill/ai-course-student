@@ -1,4 +1,4 @@
-# J6 — Livrer un système vérifiable
+# J6 — Vous partez. Que reste-t-il ?
 
 Conception pédagogique : Mathieu Weill.
 
@@ -34,15 +34,15 @@ Un jeu de données, ou dataset, est un ensemble organisé d’observations que n
 
 Un notebook Jupyter réunit du texte et du code par cellules. Son noyau est le programme Python qui exécute les cellules et conserve les variables en mémoire.
 
-## 2. Les huit étapes de J6
+## 2. Trois actes, une livraison à vérifier
 
-7 heures pédagogiques ; pauses à ajouter selon l’emploi du temps.
+Un récit, des preuves et six missions accompagnées
 
-Nous suivons huit étapes et six missions, avec une décision personnelle avant la discussion. Nous gardons une trace du choix, de sa preuve et de sa limite.
+D’abord, nous vérifions que les valeurs gardent leur sens. Ensuite, nous préparons le passage de relais à une autre personne ou un autre programme. Enfin, nous apprenons à vérifier ce qui se produit après la livraison. Le déroulé détaillé reste dans votre support et les repères du notebook restent identiques.
 
 Question à expliquer : Peut-on ignorer un contrôle raté pour finir la démonstration ?
 
-## 3. De Python au système ML
+## 3. Du tableau au système
 
 Les outils changent, la chaîne de vérifications s’allonge
 
@@ -68,11 +68,11 @@ Une clé nomme un champ, comme montant. Le schéma décrit les champs attendus e
 
 Question à expliquer : Quelle notion de Python évitera aujourd’hui une erreur silencieuse ?
 
-## 4. Le bon colis chez la mauvaise personne — F1
+## 4. Le bon colis, la mauvaise personne — F1
 
-Scène fictive. Les objets sont corrects, les destinataires sont inversés.
+Exemple fictif : la longueur du tableau ne détecte pas l’inversion
 
-Le livreur a transporté les bons objets, mais deux personnes reçoivent le colis de l’autre. Personne ne peut conclure que tout va bien parce que le nombre de colis est correct. Une prédiction possède aussi un destinataire. Si nous collons la colonne des scores au mauvais ordre d’identifiants, nous livrons le score d’un paiement à un autre. Le modèle peut être resté identique. Le système est pourtant faux. Nous allons voir l’erreur sur trois lignes, puis contrôler le vrai CSV.
+Trois scores, trois personnes. Le nombre de lignes est correct. Pourtant, deux attributions sont fausses dans notre exemple construit. Cette erreur suffit à rendre la sortie inutilisable pour les personnes concernées. Avant de discuter un nouvel algorithme, nous allons suivre une seule valeur avec son identifiant. Le modèle peut produire un nombre correct et la chaîne peut encore le donner au mauvais destinataire.
 
 ### Vocabulaire
 
@@ -82,7 +82,7 @@ Le refit réentraîne le candidat déjà choisi, avec ses réglages figés, sur 
 
 Question à expliquer : Le nombre de colis suffit-il à prouver la livraison ?
 
-## 5. D1 · Lire le choix avant de réentraîner — D1
+## 5. Retrouver le choix avant de repartir — D1
 
 runs/J5/decision.json doit exister ; mêmes données et même liste d’IDs.
 
@@ -108,7 +108,7 @@ https://github.com/MathieuDWeill/ai-course-student/blob/main/course/seances/AML_
 
 Question à expliquer : Que faire si decision.json manque ?
 
-## 6. Un score doit garder son destinataire — D2
+## 6. À qui appartient ce score ? — D2
 
 Exemple fictif : mêmes trois lignes, deux attributions incorrectes
 
@@ -116,7 +116,7 @@ Les trois personnes de gauche sont Lina dix-huit, Sam douze et Noé vingt-sept. 
 
 Question à expliquer : Le contrat attend Lina 18, Sam 12, Noé 27. Les scores arrivent dans l’ordre ci-dessous. Reconstituez la bonne sortie.
 
-## 7. D2 · La jointure corrige le destinataire — D2
+## 7. La clé retrouve le destinataire — D2
 
 left join sur id ; validate="one_to_one" ; ordre du sample conservé.
 
@@ -136,7 +136,7 @@ display(aligned)
 
 Question à expliquer : Une jointure suffit-elle à détecter tout identifiant manquant ?
 
-## 8. Le CSV respecte plusieurs contrôles — D7
+## 8. Un fichier peut être correct et faux à la fois — D7
 
 Un fichier existant peut encore attribuer les mauvais scores
 
@@ -154,11 +154,11 @@ Kaggle est une plateforme qui héberge notamment des jeux de données, des noteb
 
 Question à expliquer : Pourquoi ne pas exporter seulement 0 ou 1 ?
 
-## 9. Réapprendre le candidat déjà choisi — D3
+## 9. Réapprendre le choix, sans refaire le tournoi — D3
 
 Les hyperparamètres restent figés pendant cette préparation
 
-Les trois petits modèles de gauche rappellent la validation : chacun a appris sur dix mille lignes pour évaluer son fold. Au centre, la décision choisit une configuration. À droite, un modèle de livraison réapprend cette configuration sur les quinze mille lignes de développement prévues. Ses coefficients peuvent changer. Le refit ne recommence pas la recherche de C et ne fournit pas un nouveau test indépendant sur ces quinze mille lignes.
+La comparaison a choisi une configuration. Nous n’allons pas rouvrir le concours au milieu de la livraison. Nous réapprenons les paramètres du candidat retenu sur les données de développement prévues. Ce passage change les paramètres appris et garde les réglages choisis. Regardez les quantités de lignes : dix mille dans chaque train de fold, quinze mille pour ce refit pédagogique.
 
 ### Vocabulaire
 
@@ -186,7 +186,7 @@ La régression logistique combine des variables avec des coefficients et transfo
 
 Question à expliquer : Refit signifie-t-il relancer tous les candidats ?
 
-## 10. Sauvegarder les transformations et le modèle — D3
+## 10. Le modèle voyage avec ses transformations — D3
 
 Le pipeline conserve le même chemin entre entraînement et inférence
 
@@ -210,7 +210,7 @@ Un vecteur est une liste ordonnée de nombres. Sa dimension est ici le nombre de
 
 Question à expliquer : Que manquerait-il à des coefficients seuls ?
 
-## 11. Le manifeste est une fiche technique — D3
+## 11. Une version doit pouvoir se raconter — D3
 
 Il décrit la version livrée ; il ne contient pas les données officielles complètes.
 
@@ -218,7 +218,7 @@ Un manifeste est un inventaire de ce qu’il faut savoir pour utiliser cette ver
 
 Question à expliquer : Une empreinte prouve-t-elle à elle seule qu’un modèle inconnu est fiable ?
 
-## 12. Le contrat vérifie avant la prédiction — D4
+## 12. Vérifier l’entrée avant de calculer — D4
 
 Schéma simplifié : les vrais champs complets sont dans le notebook
 
@@ -236,17 +236,17 @@ Une API est une interface qui définit comment un programme peut demander une op
 
 Question à expliquer : Une clé absente et une valeur null sont-elles la même chose ?
 
-## 13. Le nombre a besoin de son unité — F2
+## 13. Vingt euros deviennent une autre histoire — F2
 
 Exemple fictif : 20 € et 2 000 centimes désignent le même achat
 
-Les deux étiquettes de gauche décrivent le même achat dans deux unités. La règle du milieu attend des euros. La ligne du haut conserve vingt euros et calcule deux euros vingt de frais. La ligne du bas lit à tort deux mille euros et calcule vingt-deux euros de frais. Le texte rouge signale la confusion d’unité. Une valeur numérique conforme à son type peut donc porter le mauvais sens.
+Je joue votre client : j’ai acheté pour vingt euros et votre facture ajoute des frais étonnamment élevés. Le programme répond sans erreur. Les types paraissent corrects. Le montant était pourtant transmis en centimes et lu en euros. Nous allons calculer les deux résultats avec la règle fictive, avant de chercher un coupable dans l’algorithme.
 
 Question à expliquer : La règle attend des euros : 2 € fixes plus 1 % du montant. Calculez les frais pour 20 €, puis ceux obtenus si 2 000 centimes sont lus à tort comme 2 000 €.
 
-## 14. D4 · Une entrée valide donne trois scores — D4
+## 14. Trois entrées, trois scores — D4
 
-Trois lignes JSON → trois scores de la classe 1 ; calibration non démontrée.
+Le format est vérifié. La calibration demande une autre preuve.
 
 Le fichier exemple contient trois observations déjà disponibles dans le laboratoire. JSON transporte des clés et des valeurs ; il ne transporte pas l’objet Python du modèle. Le serveur reconstruira un tableau dans l’ordre attendu par le pipeline. Nous regardons trois scores pour vérifier le contrat. Un score proche de zéro ou de un ne suffit pas à prouver une calibration correcte. Aujourd’hui, nous garantissons le chemin et la signification annoncée de la sortie, pas une certitude sur un cas individuel.
 
@@ -256,7 +256,7 @@ Une probabilité est une valeur entre zéro et un. Un modèle est bien calibré 
 
 Question à expliquer : Trois observations doivent-elles donner trois scores ?
 
-## 15. Refuser une entrée incohérente — D5
+## 15. Le refus peut être la bonne réponse — D5
 
 Le contrat arrête le texte « beaucoup » dans un montant numérique
 
@@ -268,9 +268,9 @@ Dans notre API, le code 200 annonce une réponse réussie. Le code 422 annonce i
 
 Question à expliquer : Une réponse 422 attendue fait-elle rater la démonstration ?
 
-## 16. Les catégories nouvelles ne sont pas magiques — D5
+## 16. Une catégorie acceptée reste à évaluer — D5
 
-Le pipeline prévoit leur traitement ; la qualité reste une question d’évaluation.
+Une catégorie nouvelle peut passer le contrat sans preuve de qualité
 
 Un système peut rencontrer une chaîne de catégorie absente du train. Le pipeline garde la politique d’encodage apprise et la manière de traiter l’inconnu. C’est préférable à réapprendre un encodage sur les requêtes. Mais cela ne prouve pas que le risque est bien estimé pour cette nouvelle catégorie. Nous devons surveiller leur fréquence et analyser la qualité lorsque les labels arrivent. La robustesse de format et la généralisation ne sont pas interchangeables.
 
@@ -280,11 +280,11 @@ La généralisation est la capacité à traiter correctement de nouveaux cas, qu
 
 Question à expliquer : Faut-il réentraîner l’encodeur à chaque nouvelle requête ?
 
-## 17. Un nouveau Python n’a pas votre mémoire — D6
+## 17. Le notebook garde une mémoire — D6
 
 Le programme séparé doit relire les fichiers de livraison
 
-L’ordinateur de gauche représente le noyau du notebook et les variables qu’il garde. Le cadre séparé de droite représente un nouveau processus Python. Il ne reçoit pas les variables déjà en mémoire. Il reçoit des chemins, lit le bundle et l’entrée, puis écrit ses résultats. Nous vérifions ainsi l’indépendance vis-à-vis du noyau, dans le même environnement logiciel utilisé pour le cours.
+Nous venons de voir ce qui arrive quand le sens d’une entrée se perd. Regardons maintenant ce qui arrive quand la mémoire du notebook disparaît. Votre collègue n’a pas les variables déjà calculées. Il lui faut des fichiers, du code et des instructions. Le nouveau processus de D6 joue ce rôle : il part sans la mémoire du noyau et tente de retrouver les résultats.
 
 ### Vocabulaire
 
@@ -292,7 +292,7 @@ Un processus est un programme en cours d’exécution. Un nouveau processus Pyth
 
 Question à expliquer : Indiquez vrai ou faux pour les trois affirmations sur un nouveau processus Python.
 
-## 18. D6 · Un programme séparé utilise la livraison — D6
+## 18. Repartir dans un autre Python — D6
 
 python -m mllab.delivery_j56 avec bundle, entrée et sortie.
 
@@ -313,7 +313,7 @@ python -m mllab.delivery_j56 \
 
 Question à expliquer : La commande entraîne-t-elle à nouveau le modèle ?
 
-## 19. Comparer avec une tolérance numérique — D6
+## 19. Presque identique peut être assez précis — D6
 
 Même forme, même ordre, valeurs proches selon rtol et atol.
 
@@ -333,7 +333,7 @@ assert np.allclose(expected, reloaded["scores"],
 
 Question à expliquer : Pourquoi ne pas simplement dire « les deux listes existent » ?
 
-## 20. Le pipeline voyage avec ses règles — D6
+## 20. La valise contient le pipeline complet — D6
 
 Le paquet doit permettre de retrouver les mêmes prédictions
 
@@ -341,27 +341,27 @@ La valise contient les transformations apprises et le modèle. Le papier à côt
 
 Question à expliquer : Quelle pièce manquante pourrait changer les scores ?
 
-## 21. D7 · Produire les scores du test officiel — D7
+## 21. Écrire le test officiel dans le bon ordre — D7
 
-Le refit prédit ; le sample détermine IDs, ordre et colonnes.
+Le contrat du CSV commence par l’identité des observations
 
 Nous utilisons maintenant le test sans labels de la compétition. Son rôle est de recevoir les scores, pas de nous apprendre directement quel candidat est meilleur localement. Le pipeline figé traite les données et la jointure aligne les valeurs. Nous vérifions chaque invariant avant d’écrire le fichier. Le notebook ne clique pas sur une soumission et ne contacte pas Kaggle. Son résultat est un CSV local vérifié, que l’on peut ensuite examiner selon les règles et la disponibilité du concours.
 
 Question à expliquer : Peut-on calculer ici l’AUC du test Kaggle ?
 
-## 22. Contrôler la bonne chose au bon moment — D7
+## 22. Une preuve pour chaque affirmation — D7
 
-Fichier créé ≠ fichier correct ≠ soumission acceptée ≠ résultat de production.
+Existence, format, qualité et utilité demandent des preuves distinctes
 
 Ces quatre étapes sont souvent confondues. Un fichier peut exister avec le mauvais ordre. Une plateforme peut accepter un format sans que le modèle soit bon. Un leaderboard peut mesurer une compétition sans représenter une entreprise future. Nous ne retirons rien à la valeur de Kaggle en précisant cela : nous comprenons exactement quelle preuve chaque étape donne. Une explication rigoureuse permet de défendre le travail sans lui prêter une portée qu’il n’a pas.
 
 Question à expliquer : Une soumission acceptée prouve-t-elle l’efficacité en entreprise ?
 
-## 23. Le client demande, le serveur répond — D8
+## 23. Deux programmes se parlent — D8
 
 Le modèle est entraîné avant l’arrivée de la requête
 
-L’ordinateur de gauche est le client. Il envoie une requête contenant les lignes complètes attendues. À droite, le serveur contrôle le contrat et utilise le pipeline chargé. La flèche du bas ramène la réponse avec les scores. L’entraînement s’est produit auparavant. Il ne recommence pas à chaque requête. Dans le cours, TestClient permet d’essayer ce trajet sans ouvrir de port réseau.
+Le téléphone d’une application demande une réponse à un autre programme. Le client et le serveur échangent des données selon un contrat. Le modèle est déjà entraîné quand la requête arrive. Ce petit dialogue est le même principe que dans notre API locale de fraude. Nous allons garder le trajet visible : la demande, le contrôle, le pipeline et la réponse.
 
 ### Vocabulaire
 
@@ -379,7 +379,7 @@ Le terminal permet de lancer une commande. Un port désigne un point d’accès 
 
 Question à expliquer : Que déclenche chaque requête dans notre service ?
 
-## 24. HTTP, REST et FastAPI ont des rôles différents — D8
+## 24. Trois mots, trois rôles — D8
 
 Un protocole, un style d’architecture et un outil Python
 
@@ -387,7 +387,7 @@ Lisez les trois étages. HTTP décrit l’échange de requêtes et de réponses 
 
 Question à expliquer : POST est-il le nom d’une bibliothèque Python ?
 
-## 25. Deux routes, deux résultats attendus — D8
+## 25. Une route demande, une autre prédit — D8
 
 GET /health : prêt ; POST /predictions : scores ou refus.
 
@@ -395,7 +395,7 @@ La route health permet de vérifier qu’une version est chargée et d’identif
 
 Question à expliquer : Un /health qui répond prouve-t-il une bonne AUC ?
 
-## 26. D8 · Tester sans ouvrir un port réseau — D8
+## 26. Vérifier avant d’ouvrir un port — D8
 
 TestClient appelle l’application localement dans le processus.
 
@@ -413,7 +413,7 @@ client.post('/predictions', json={'rows': rows})
 
 Question à expliquer : Pourquoi tester d’abord sans serveur réseau ?
 
-## 27. Une bonne entrée passe, une mauvaise est refusée — D8
+## 27. Quels codes le service va-t-il renvoyer ? — D8
 
 Les trois résultats attendus de D8 sont 200, 200 et 422
 
@@ -421,7 +421,7 @@ Le trajet du haut rappelle que health doit répondre deux cents quand notre vers
 
 Question à expliquer : Le contrat complet exige toutes les clés et accepte null dans une colonne numérique imputée. Pour chaque entrée, prévoyez 200 ou 422.
 
-## 28. Afficher la documentation dans le navigateur — D8
+## 28. Le service devient visible dans le navigateur — D8
 
 Terminal du laboratoire → uvicorn sur 127.0.0.1:8006 → /docs
 
@@ -435,19 +435,19 @@ Navigateur : http://127.0.0.1:8006/docs
 
 Question à expliquer : Où doit être exécutée cette commande ?
 
-## 29. « Ça marche sur mon ordinateur » — D8
+## 29. Votre ordinateur n’est plus le seul juge — D8
 
-Le collègue doit pouvoir retrouver le résultat avec les fichiers et le guide.
+Le destinataire doit aussi pouvoir agir
 
-Cette phrase est un début de diagnostic, pas la fin de la livraison. Le collègue peut utiliser un mauvais chemin, une autre version de bibliothèque ou un exemple d’entrée incomplet. Nous lui donnons le guide et nous le laissons expliquer les étapes. Chaque difficulté devient une amélioration précise : commande, version ou contrat. L’API locale reste une démonstration. Un usage partagé exigerait aussi des choix d’accès et d’exploitation. Aujourd’hui, la preuve attendue est volontairement limitée et vérifiable.
+Cette phrase, ça marche sur mon ordinateur, peut être vraie et laisser la transmission inachevée. Le destinataire peut manquer d’un chemin, d’une version ou d’un exemple complet. Nous lui donnons un mode d’emploi et une preuve à retrouver. Quand il bloque, sa difficulté indique précisément ce que nous devons documenter ou corriger. Il ne devrait pas avoir à deviner l’état de notre notebook.
 
 Question à expliquer : Quelle information manque souvent après cette phrase ?
 
-## 30. Les vacances changent le public du cinéma — F3
+## 30. Le public change pendant les vacances — F3
 
 Exemple fictif. Deux lots de 100 demandes, sans avis utilisateur reçus.
 
-Avant les vacances, nous voyons surtout des demandes de films d’action. Pendant les vacances, davantage de familles demandent des comédies. Le public a changé, mais nous n’avons pas encore leurs avis. Nous pouvons mesurer cette distribution et observer les recommandations. Nous ne pouvons pas encore affirmer que la qualité a baissé. Le vote demande une conclusion précise : un changement d’entrée à vérifier, pas une nouvelle AUC calculée sans labels. F3 rend ces effectifs visibles. Ensuite, D9 illustre un autre décalage, fabriqué sur une variable de notre jeu de fraude.
+Pendant les vacances, le public du cinéma change. Les demandes d’action diminuent et les comédies deviennent plus fréquentes dans nos deux lots fictifs. Vous voyez un changement réel dans ce tableau construit. Nous n’avons pourtant aucun avis pour mesurer la qualité des recommandations. Le prochain choix doit donc rester lié à ce que nous savons, et à ce que nous devons encore recueillir.
 
 ### Vocabulaire
 
@@ -457,7 +457,7 @@ Une dérive ou un décalage signifie ici qu’une propriété des données ou du
 
 Question à expliquer : Les deux lots contiennent cent demandes chacun. Sans avis utilisateurs, quelles affirmations pouvez-vous soutenir ?
 
-## 31. Voir un changement dans les entrées — D9
+## 31. Les entrées bougent. Et la qualité ? — D9
 
 Illustration simulée. La qualité reste à mesurer avec les vrais résultats.
 
@@ -465,7 +465,7 @@ Les deux séries de colonnes représentent des distributions numériques fictive
 
 Question à expliquer : Pourquoi ne pas calculer une accuracy sur les scores seuls ?
 
-## 32. Surveiller les entrées et les sorties — D9
+## 32. Observer sans inventer des résultats — D9
 
 Une alerte de distribution demande une enquête, pas un remplacement automatique.
 
@@ -473,7 +473,7 @@ La moyenne d’une variable est un signal parmi d’autres. Elle peut bouger san
 
 Question à expliquer : Une moyenne stable garantit-elle une qualité stable ?
 
-## 33. Une alerte déclenche une enquête — D10
+## 33. Avant la réponse, le diagnostic — D10
 
 Vérifier les entrées et la version avant de décider une action
 
@@ -487,15 +487,15 @@ Un retour arrière réactive une version déjà approuvée selon une procédure 
 
 Question à expliquer : Quelle vérification faites-vous en premier, et pourquoi ?
 
-## 34. Le refit ne répare pas une unité fausse — D10
+## 34. Réentraîner ne convertit pas les centimes — D10
 
-Corriger la source ou la conversion avant une nouvelle expérience
+Réentraîner ne corrige pas automatiquement une mauvaise unité
 
-Le tuyau de gauche transmet deux mille centimes dans un champ qui attend des euros. Au milieu, la mauvaise unité reste présente. Le modèle de droite peut être réentraîné, mais ce geste ne corrige pas automatiquement l’erreur de représentation. Nous devons d’abord rétablir la conversion attendue et vérifier les données. Le dessin met le défaut dans le flux d’entrée pour éviter d’attribuer toute panne à l’algorithme.
+Deux mille centimes représentent toujours vingt euros. Réentraîner un modèle ne change pas cette conversion. Si la panne vient de l’unité attendue, nous devons d’abord réparer ce contrat et vérifier le flux reçu. Un signalement de résultats différents appelle donc une enquête. La prochaine action doit agir sur la cause que nous avons réellement identifiée.
 
 Question à expliquer : Quel correctif traite vraiment cet incident d’unité ?
 
-## 35. La fiche modèle explique les limites d’usage — D11
+## 35. La fiche rend les limites visibles — D11
 
 Question, données, choix, sortie, conditions et limites dans un document court.
 
@@ -507,7 +507,7 @@ Une archive ZIP rassemble plusieurs fichiers dans un seul paquet. Sa liste de co
 
 Question à expliquer : À qui la fiche doit-elle être compréhensible ?
 
-## 36. Un paquet utilisable contient aussi des preuves — D11
+## 36. Le paquet contient aussi des preuves — D11
 
 Modèle, manifeste, code, exemple, versions et limites
 
@@ -519,7 +519,7 @@ Un token d’accès est un secret qui autorise une connexion à un service. Il r
 
 Question à expliquer : Pourquoi ne pas glisser tout le dossier de travail dans le ZIP ?
 
-## 37. La commande de reproduction appartient à la livraison — D11
+## 37. La commande fait partie de la transmission — D11
 
 Un autre doit savoir quoi installer, quoi ouvrir et quoi vérifier.
 
@@ -527,15 +527,15 @@ Dire lance le code ne suffit pas. Le destinataire doit connaître la racine de t
 
 Question à expliquer : Quelle différence entre la commande du module et celle d’uvicorn ?
 
-## 38. L’équipe est partie : ouvrez leur paquet — D12
+## 38. Essayez leur travail sans leur aide — D12
 
-Le voisin n’a droit qu’aux fichiers et au guide pour démarrer.
+Le paquet et le guide doivent permettre de commencer
 
-Le groupe auteur garde le silence pendant la première minute. Le voisin ouvre le guide et nomme l’entrée, la commande et la preuve attendue. S’il bloque, nous notons l’information manquante avant d’aider. Ensuite, nous échangeons les rôles. Cette situation ressemble à une passation de projet : la personne qui reçoit doit pouvoir agir sans dépendre de la mémoire de l’auteur. La mission réussit avec trois scores reproduits et un refus expliqué, pas avec une capture d’un ancien résultat.
+Nous allons laisser l’équipe auteur garder le silence pendant la première minute. Le destinataire ouvre les fichiers et cherche comment commencer. Ce moment peut révéler un chemin oublié, une consigne absente ou une preuve difficile à retrouver. Nous notons le manque avant de souffler la réponse. C’est un essai de transmission, et chaque blocage donne une amélioration concrète au paquet.
 
 Question à expliquer : Quel détail faut-il ajouter au guide pour le prochain destinataire ?
 
-## 39. Une grille de preuves concrètes — D12
+## 39. Chaque case vraie répond à une question — D12
 
 Le bilan distingue chaque réussite technique de la qualité du modèle.
 
@@ -543,23 +543,23 @@ Le notebook rassemble des indicateurs booléens : présence de la décision, fic
 
 Question à expliquer : Tous les voyants vrais prouvent-ils une généralisation universelle ?
 
-## 40. Conseil de crise : gardez-vous l’appli ? — D12
+## 40. Une crise, une première action — D12
 
-Jeu de rôle fictif. Défendre une action avec les preuves disponibles.
+Mission 6 : une action reliée à la cause et à la preuve
 
 Chaque trinôme présente un incident et une décision : un CSV inversé, une mauvaise unité, un refus d’entrée ou un changement de public sans labels. Un membre joue le client, un autre l’ingénieur et le troisième la personne qui vérifie les preuves. Le client décrit une conséquence concrète. L’ingénieur propose une action. Le vérificateur dit ce que nous savons et ce qui manque. Nous ne récompensons pas la réponse la plus spectaculaire. Nous cherchons une action compatible avec la cause et avec les preuves.
 
 Question à expliquer : Chaque trinôme propose la première action pour son incident. Un membre décrit le problème, un autre décide, le troisième nomme la preuve manquante.
 
-## 41. Le bilan individuel du parcours ML
+## 41. Ce que vous savez désormais défendre
 
-Question → protocole → modèle → expérience → livraison → surveillance
+Le bilan individuel du parcours ML
 
 Écrivez un exemple de fuite à éviter, une raison de conserver une référence et un contrôle de livraison que vous avez réellement effectué. Ajoutez une chose que vous ne savez pas encore conclure. Le but n’est pas de prétendre tout maîtriser. Il est de pouvoir prendre une prochaine décision sans masquer les preuves manquantes. Nous corrigeons ensemble les confusions les plus fréquentes avant de passer aux données texte et image.
 
 Question à expliquer : Quel contrôle pouvez-vous maintenant expliquer sans ouvrir le code ?
 
-## 42. Texte et image prolongent la même méthode
+## 42. Les données changent, la méthode continue
 
 Les représentations changent. Les contrôles restent nécessaires.
 
@@ -573,7 +573,7 @@ Un modèle préentraîné possède déjà des paramètres appris sur d’autres 
 
 Question à expliquer : Un modèle préentraîné dispense-t-il d’une validation adaptée ?
 
-## 43. Les prochains contrats : texte et image
+## 43. Une phrase et une image ont aussi un contrat
 
 Une phrase, des tokens ; une image, des pixels et des canaux.
 
@@ -581,10 +581,10 @@ Une entrée texte demande de préciser langue, longueur et traitement des valeur
 
 Question à expliquer : Une image de taille différente peut-elle être ignorée silencieusement ?
 
-## 44. Votre preuve finale — D12
+## 44. Votre résultat peut-il partir sans vous ? — D12
 
-Un paquet vérifiable ; une explication individuelle ; une limite reconnue.
+Reproduire les scores. Expliquer le refus. Transmettre les limites.
 
-Nous terminons les six journées de ML avec une chaîne complète, depuis la question jusqu’aux contrôles d’inférence. Le paquet n’est pas une fin en soi : il matérialise un choix et des preuves. Gardez les fichiers utiles, la fiche et la commande de reproduction. La prochaine expérience peut améliorer le système, mais elle devra conserver la même honnêteté de méthode. Un résultat négatif, un refus prévu et une limite clairement formulée sont aussi des signes de travail d’ingénieur.
+L’ordinateur du début est maintenant fermé. La personne qui a créé le système peut être ailleurs. Ce qui reste doit permettre de retrouver les bons scores sur les bonnes lignes, d’expliquer les refus et de reconnaître les limites. Notre parcours a commencé par manipuler un tableau. Il aboutit à une décision et à une utilisation que quelqu’un d’autre peut vérifier. Gardez cette question pour le texte, les images et vos prochains projets : mon résultat peut-il partir sans moi ?
 
 Question à expliquer : Que faudrait-il vérifier avant un usage réel ?
