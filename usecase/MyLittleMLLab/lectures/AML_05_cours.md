@@ -6,7 +6,13 @@ Repères D1 à D12 communs au notebook, à la projection et au guide.
 
 ## Vocabulaire de départ
 
+ML signifie machine learning, ou apprentissage automatique : apprendre une règle à partir d’exemples pour produire des réponses sur d’autres observations.
+
 QUID signifie question, univers, indicateurs, décision. Nous précisons ce que nous cherchons, à quels cas cela s’applique, ce que nous mesurons et l’action envisagée.
+
+L’apprentissage, aussi appelé entraînement, ajuste les paramètres du modèle à partir des exemples autorisés.
+
+La référence, ou baseline, est la solution de départ dont nous mesurons le résultat pour juger les autres propositions.
 
 Un modèle est une règle de calcul dont l’apprentissage ajuste les réglages internes à partir d’exemples.
 
@@ -14,55 +20,21 @@ Un paramètre est un réglage interne appris sur les exemples. Un coefficient es
 
 Une observation est un cas du jeu de données, généralement une ligne : ici, un paiement décrit par ses propriétés.
 
-L’apprentissage, aussi appelé entraînement, ajuste les paramètres du modèle à partir des exemples autorisés.
-
-La référence, ou baseline, est la solution de départ dont nous mesurons le résultat pour juger les autres propositions.
-
-La généralisation est la capacité à traiter correctement de nouveaux cas, qui n’ont pas servi à apprendre.
-
-Le mot score peut désigner la valeur produite pour une observation, ou le résultat d’une métrique sur un ensemble. Nous préciserons lequel nous lisons.
-
-Un réseau de neurones combine des unités de calcul dont l’entraînement ajuste les paramètres. Une époque est un passage sur les données d’apprentissage dans cette organisation du calcul. Le mot réseau peut aussi désigner une liaison entre ordinateurs, selon le contexte.
-
 Une variable décrit une propriété d’une observation, par exemple le montant d’un paiement. Dans un tableau de données, elle occupe généralement une colonne.
 
 Un jeu de données, ou dataset, est un ensemble organisé d’observations que nous utilisons pour un travail précis.
-
-Une métrique est une règle de calcul qui résume une propriété. Il faut nommer ce qu’elle mesure et dans quel sens un résultat est préférable.
 
 ## 2. Le parcours de la journée
 
 7 heures pédagogiques ; pauses à ajouter selon l’emploi du temps.
 
-La journée alterne des démonstrations courtes et des manipulations guidées. Nous ne lançons pas douze expériences au hasard. Chaque bloc laisse une trace : une hypothèse, un budget, des prédictions ou une décision. Chacun garde son notebook. Pour les vérifications, nous travaillons par trinômes : opérateur, vérificateur et rapporteur, puis les rôles changent. Être rapporteur demande de comprendre le résultat, pas seulement de lire le code.
+Nous suivons huit étapes et six missions, avec une décision personnelle avant la discussion. Nous gardons une trace du choix, de sa preuve et de sa limite.
 
 ### Vocabulaire
 
-Kaggle est une plateforme qui héberge notamment des jeux de données, des notebooks et des compétitions où les participants comparent leurs prédictions.
-
 Un notebook Jupyter réunit du texte et du code par cellules. Son noyau est le programme Python qui exécute les cellules et conserve les variables en mémoire.
 
-Un fold est un paquet de lignes utilisé dans un partage de validation croisée. Il sert à la validation à un passage, puis peut servir à l’apprentissage à un autre.
-
-La régularisation pénalise certaines solutions pendant l’apprentissage. Dans notre régression logistique, un C plus petit impose une pénalisation plus forte des grands coefficients.
-
-Local signifie que le calcul se déroule sur notre machine ou dans notre environnement de travail. Distant signifie qu’il se déroule sur une autre machine, comme un service Kaggle.
-
 Python est le langage de programmation utilisé pour écrire les calculs de nos notebooks.
-
-Une validation évalue un candidat sur des lignes tenues à l’écart de son apprentissage. Si nous utilisons ces résultats pour choisir, ils font partie du développement.
-
-CV signifie validation croisée : nous répétons l’apprentissage et la validation selon plusieurs partages annoncés.
-
-La régression logistique combine des variables avec des coefficients et transforme le résultat en score entre zéro et un. Nous l’utilisons ici pour classer deux catégories.
-
-Un environnement regroupe Python et les versions de bibliothèques nécessaires. Une bibliothèque est du code réutilisable. Sa version identifie l’édition utilisée.
-
-Un candidat est une solution que nous évaluons. Sa configuration fixe sa famille de modèle et ses hyperparamètres pour cet essai.
-
-Une catégorie est une modalité comme action ou comédie. Son nom ne définit pas un ordre numérique. Une catégorie inconnue n’existait pas dans les exemples d’apprentissage.
-
-Un hyperparamètre est un réglage choisi avant l’apprentissage, puis conservé pendant cet apprentissage.
 
 Question à expliquer : Quelle trace annonce notre intention avant le calcul ?
 
@@ -74,7 +46,15 @@ Imaginez une soirée entre amis. Tout le monde veut un bon film, mais personne n
 
 ### Vocabulaire
 
+Un hyperparamètre est un réglage choisi avant l’apprentissage, puis conservé pendant cet apprentissage.
+
+Le mot score peut désigner la valeur produite pour une observation, ou le résultat d’une métrique sur un ensemble. Nous préciserons lequel nous lisons.
+
+Kaggle est une plateforme qui héberge notamment des jeux de données, des notebooks et des compétitions où les participants comparent leurs prédictions.
+
 La latence est le délai d’une opération dont nous précisons les limites. Une milliseconde vaut un millième de seconde.
+
+Une métrique est une règle de calcul qui résume une propriété. Il faut nommer ce qu’elle mesure et dans quel sens un résultat est préférable.
 
 Question à expliquer : Que jugez-vous quand vous dites que la recommandation est bonne ?
 
@@ -88,7 +68,21 @@ Regardez les deux zones. À gauche, nous choisissons C avant de lancer le calcul
 
 Un fit est un appel d’apprentissage. Il ajuste un modèle sur les données transmises à cet appel.
 
+Un fold est un paquet de lignes utilisé dans un partage de validation croisée. Il sert à la validation à un passage, puis peut servir à l’apprentissage à un autre.
+
 Une probabilité est une valeur entre zéro et un. Un modèle est bien calibré si les fréquences réelles correspondent aux probabilités annoncées dans le contexte évalué. Cette correspondance demande une vérification.
+
+La régularisation pénalise certaines solutions pendant l’apprentissage. Dans notre régression logistique, un C plus petit impose une pénalisation plus forte des grands coefficients.
+
+La régression logistique combine des variables avec des coefficients et transforme le résultat en score entre zéro et un. Nous l’utilisons ici pour classer deux catégories.
+
+Un candidat est une solution que nous évaluons. Sa configuration fixe sa famille de modèle et ses hyperparamètres pour cet essai.
+
+Une validation évalue un candidat sur des lignes tenues à l’écart de son apprentissage. Si nous utilisons ces résultats pour choisir, ils font partie du développement.
+
+CV signifie validation croisée : nous répétons l’apprentissage et la validation selon plusieurs partages annoncés.
+
+Une catégorie est une modalité comme action ou comédie. Son nom ne définit pas un ordre numérique. Une catégorie inconnue n’existait pas dans les exemples d’apprentissage.
 
 Question à expliquer : C est-il appris automatiquement pendant ce fit ?
 
@@ -106,9 +100,7 @@ Binaire signifie que nous distinguons deux classes, ici les labels zéro et un.
 
 La ROC-AUC mesure le classement des deux classes à partir des scores. En binaire, elle correspond aux paires positif-négatif correctement ordonnées, avec une demi-contribution des égalités. Elle ne donne pas un pourcentage de décisions correctes.
 
-Un contrat précise ce qu’un programme accepte en entrée et promet en sortie. Un invariant est une propriété que le résultat doit toujours respecter dans ce contrat.
-
-Question à expliquer : Quel candidat livrez-vous pour une réponse en moins de 50 ms ?
+Question à expliquer : Quel candidat choisissez-vous sous une limite de 50 ms ? Écrivez un nom et deux nombres qui le justifient.
 
 ## 6. La même équipe choisit autrement la nuit — F1
 
@@ -138,6 +130,10 @@ Un identifiant sert à reconnaître une observation. Il permet de rattacher un s
 
 Un chemin indique où se trouve un fichier. La racine du laboratoire est son dossier de départ, à partir duquel nous retrouvons notamment notebooks et mllab.
 
+Local signifie que le calcul se déroule sur notre machine ou dans notre environnement de travail. Distant signifie qu’il se déroule sur une autre machine, comme un service Kaggle.
+
+Un environnement regroupe Python et les versions de bibliothèques nécessaires. Une bibliothèque est du code réutilisable. Sa version identifie l’édition utilisée.
+
 Question à expliquer : Peut-on appeler le contrôle déjà consulté un test final indépendant ?
 
 ## 8. Ouvrir le bon atelier — D1
@@ -152,6 +148,8 @@ CSV est un format de texte qui représente un tableau, avec des séparateurs ent
 
 Un module est un ensemble de code Python réutilisable. Une instruction import le charge pour accéder à ses fonctions.
 
+Un contrat précise ce qu’un programme accepte en entrée et promet en sortie. Un invariant est une propriété que le résultat doit toujours respecter dans ce contrat.
+
 Une archive ZIP rassemble plusieurs fichiers dans un seul paquet. Sa liste de contenu doit correspondre aux opérations que nous voulons transmettre.
 
 https://github.com/MathieuDWeill/ai-course-student/blob/main/course/seances/AML_05.md
@@ -165,6 +163,8 @@ Une même taille de tableau ne garantit pas les mêmes observations
 Les deux papiers montrent chacun une liste d’identifiants. Dans le premier, nous avons dix-huit, douze et vingt-sept. Dans le second, le dernier identifiant est trente et un. Les deux listes ont trois lignes, mais elles ne sont pas identiques. Une empreinte permet de comparer leur contenu attendu. Le dessin ne présente pas une empreinte réelle : les libellés différents indiquent seulement que ces listes différentes doivent être vérifiées.
 
 ### Vocabulaire
+
+Un réseau de neurones combine des unités de calcul dont l’entraînement ajuste les paramètres. Une époque est un passage sur les données d’apprentissage dans cette organisation du calcul. Le mot réseau peut aussi désigner une liaison entre ordinateurs, selon le contexte.
 
 Un octet contient huit bits. La RAM est la mémoire de travail du programme. NumPy est une bibliothèque de calcul sur des tableaux. Leur attribut nbytes compte la mémoire des valeurs du tableau, pas toute la RAM du programme.
 
@@ -186,8 +186,6 @@ Le boosting construit un ensemble par étapes successives. Chaque étape cherche
 
 L’inférence applique un modèle déjà entraîné pour produire des sorties. Predict_proba renvoie ici les scores estimés des classes.
 
-ML signifie machine learning, ou apprentissage automatique : apprendre une règle à partir d’exemples pour produire des réponses sur d’autres observations.
-
 Question à expliquer : Quatre candidats sur trois folds représentent combien de fits ?
 
 ## 11. Le train part dans quatre heures — D2
@@ -200,7 +198,7 @@ Votre ordinateur doit terminer avant votre départ. Douze configurations, trois 
 
 Une seed est une graine numérique qui initialise les tirages pseudo-aléatoires. La conserver aide à reproduire le partage dans un environnement donné.
 
-Question à expliquer : Quel plan finit avant le départ tout en gardant une comparaison utile ?
+Question à expliquer : Vous avez 240 minutes, dont 30 réservées à la préparation. Gardez 3 folds et 2 seeds. Quel nombre maximal de configurations pouvez-vous tester ?
 
 ## 12. Le budget réel de l’atelier — D2
 
@@ -256,6 +254,8 @@ Un programme peut terminer sans fournir un modèle utile. Le succès technique s
 
 ### Vocabulaire
 
+La généralisation est la capacité à traiter correctement de nouveaux cas, qui n’ont pas servi à apprendre.
+
 NaN représente une valeur numérique absente ou indéfinie. Un nombre fini exclut NaN et les infinis. Ce contrôle évite de transmettre une sortie numérique inutilisable.
 
 Question à expliquer : Quel mot manque à « mon modèle marche » ?
@@ -276,9 +276,11 @@ Lisez les trois bandes de haut en bas. Au premier passage, A est orange : nous a
 
 ### Vocabulaire
 
+L’imputation remplace une valeur manquante selon une règle. Dans ce pipeline, la règle est apprise sur les données d’apprentissage puis conservée pour prédire.
+
 OOF signifie hors fold : chaque score est produit par un modèle et ses transformations qui n’ont pas appris la ligne prédite dans le passage correspondant.
 
-Question à expliquer : Pour prédire A, quelles lignes apprennent le prétraitement ?
+Question à expliquer : Pour chaque dossier, indiquez si le score peut être conservé comme prédiction OOF dans ce partage.
 
 ## 18. D4 · Lire les tailles des folds — D4
 
@@ -372,11 +374,7 @@ Jeu de rôle. Les résultats locaux gardent la référence devant.
 
 Je joue le directeur : nous avons payé une belle machine, je veux donc livrer le modèle le plus compliqué. Votre travail est de me répondre avec une preuve, pas avec votre préférence. Dans notre tournoi, la référence reste devant les variantes. Nous pouvons défendre ce résultat sans prétendre qu’il sera vrai pour tout problème. Il faut nommer les données, les folds, la métrique et les limites. Une expérience utile peut nous éviter de livrer de la complexité. Un étudiant tient le rôle du responsable technique, un autre vérifie les chiffres et le troisième reformule la décision pour le client.
 
-### Vocabulaire
-
-Dans un échange informatique, le client envoie une demande et le serveur la traite puis répond. Le client peut être une application utilisée par une personne.
-
-Question à expliquer : Que répondez-vous au directeur en deux phrases ?
+Question à expliquer : Le sponsor veut le boosting parce qu’il paraît plus avancé. Répondez en deux phrases : une décision et une preuve avec une limite.
 
 ## 26. Deux amis, deux erreurs différentes — D7
 
@@ -482,6 +480,8 @@ Le grand cadre représente la mémoire du programme. La colonne colorée représ
 
 Un processus est un programme en cours d’exécution. Un nouveau processus Python ne possède pas les variables déjà calculées dans le noyau du notebook.
 
+Dans un échange informatique, le client envoie une demande et le serveur la traite puis répond. Le client peut être une application utilisée par une personne.
+
 Question à expliquer : 120 000 octets représentent-ils toute la mémoire du laboratoire ?
 
 ## 36. Les demandes arrivent plus vite que le service — F3
@@ -494,7 +494,7 @@ Les pastilles de gauche représentent les demandes qui arrivent. Au centre, un a
 
 Le débit est le nombre de demandes terminées par unité de temps. Une file d’attente rassemble celles qui sont arrivées et ne sont pas encore traitées.
 
-Question à expliquer : Combien de demandes s’accumulent en dix minutes ?
+Question à expliquer : Douze demandes arrivent par minute. Un seul agent travaille six secondes par demande. Combien restent en attente après dix minutes ?
 
 ## 37. D10 · Figer le choix — D10
 
@@ -552,7 +552,7 @@ Chaque équipe défend un choix avec une preuve et une limite.
 
 Vous avez trois rôles : l’équipe qui propose le modèle, la personne qui paie le calcul et celle qui doit l’utiliser. Chacun prépare une phrase. Le premier cite un résultat par fold. Le deuxième demande le coût et son périmètre. Le troisième demande ce que la prédiction permet de faire. Puis les rôles tournent. Le professeur joue le client qui pose une question concrète. On peut gagner cet échange en conservant la référence si la preuve le justifie. Nous évaluons la qualité de l’explication, pas une préférence pour le plus gros modèle.
 
-Question à expliquer : Quelle preuve vous ferait changer d’avis ?
+Question à expliquer : Chaque trinôme reçoit une demande. Préparez une décision, sa preuve et une limite. Les trois membres parlent lors de la restitution.
 
 ## 43. Le billet de sortie individuel
 

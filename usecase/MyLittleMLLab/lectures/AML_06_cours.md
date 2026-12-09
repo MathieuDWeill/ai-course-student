@@ -6,69 +6,39 @@ Repères D1 à D12 communs au notebook, à la projection et au guide.
 
 ## Vocabulaire de départ
 
-QUID signifie question, univers, indicateurs, décision. Nous précisons ce que nous cherchons, à quels cas cela s’applique, ce que nous mesurons et l’action envisagée.
+ML signifie machine learning, ou apprentissage automatique : apprendre une règle à partir d’exemples pour produire des réponses sur d’autres observations.
 
-Un modèle est une règle de calcul dont l’apprentissage ajuste les réglages internes à partir d’exemples.
+QUID signifie question, univers, indicateurs, décision. Nous précisons ce que nous cherchons, à quels cas cela s’applique, ce que nous mesurons et l’action envisagée.
 
 L’apprentissage, aussi appelé entraînement, ajuste les paramètres du modèle à partir des exemples autorisés.
 
 Le mot score peut désigner la valeur produite pour une observation, ou le résultat d’une métrique sur un ensemble. Nous préciserons lequel nous lisons.
 
-Un pipeline enchaîne les transformations des entrées puis le modèle dans un même objet, avec les règles apprises à conserver pour les futures prédictions.
-
-L’inférence applique un modèle déjà entraîné pour produire des sorties. Predict_proba renvoie ici les scores estimés des classes.
-
-Un candidat est une solution que nous évaluons. Sa configuration fixe sa famille de modèle et ses hyperparamètres pour cet essai.
-
 Un environnement regroupe Python et les versions de bibliothèques nécessaires. Une bibliothèque est du code réutilisable. Sa version identifie l’édition utilisée.
-
-Local signifie que le calcul se déroule sur notre machine ou dans notre environnement de travail. Distant signifie qu’il se déroule sur une autre machine, comme un service Kaggle.
 
 Un contrat précise ce qu’un programme accepte en entrée et promet en sortie. Un invariant est une propriété que le résultat doit toujours respecter dans ce contrat.
 
-Un processus est un programme en cours d’exécution. Un nouveau processus Python ne possède pas les variables déjà calculées dans le noyau du notebook.
-
-Une API est une interface qui définit comment un programme peut demander une opération ou une information à un autre programme.
-
 Python est le langage de programmation utilisé pour écrire les calculs de nos notebooks.
 
+Un modèle est une règle de calcul dont l’apprentissage ajuste les réglages internes à partir d’exemples.
+
 Un paramètre est un réglage interne appris sur les exemples. Un coefficient est ici un nombre appris qui pondère la contribution d’une variable.
-
-Un hyperparamètre est un réglage choisi avant l’apprentissage, puis conservé pendant cet apprentissage.
-
-Une variable décrit une propriété d’une observation, par exemple le montant d’un paiement. Dans un tableau de données, elle occupe généralement une colonne.
 
 Une observation est un cas du jeu de données, généralement une ligne : ici, un paiement décrit par ses propriétés.
 
 Une métrique est une règle de calcul qui résume une propriété. Il faut nommer ce qu’elle mesure et dans quel sens un résultat est préférable.
 
-Kaggle est une plateforme qui héberge notamment des jeux de données, des notebooks et des compétitions où les participants comparent leurs prédictions.
-
-Un notebook Jupyter réunit du texte et du code par cellules. Son noyau est le programme Python qui exécute les cellules et conserve les variables en mémoire.
-
-Une classe est une catégorie à prédire. Le label est la réponse connue pour un exemple, par exemple fraude ou absence de fraude. La vérité terrain désigne cette réponse de référence.
+Une variable décrit une propriété d’une observation, par exemple le montant d’un paiement. Dans un tableau de données, elle occupe généralement une colonne.
 
 Un jeu de données, ou dataset, est un ensemble organisé d’observations que nous utilisons pour un travail précis.
 
-La référence, ou baseline, est la solution de départ dont nous mesurons le résultat pour juger les autres propositions.
-
-Une catégorie est une modalité comme action ou comédie. Son nom ne définit pas un ordre numérique. Une catégorie inconnue n’existait pas dans les exemples d’apprentissage.
+Un notebook Jupyter réunit du texte et du code par cellules. Son noyau est le programme Python qui exécute les cellules et conserve les variables en mémoire.
 
 ## 2. Les huit étapes de J6
 
 7 heures pédagogiques ; pauses à ajouter selon l’emploi du temps.
 
-Nous allons construire les preuves dans l’ordre. Chaque bloc réutilise le précédent. Si le rechargement échoue, nous le corrigeons avant l’API. Si le CSV est mal aligné, nous ne le déposons pas. Les démonstrations restent accompagnées, et chacun doit manipuler ou expliquer une étape. La dernière partie est une revue du système et de ses limites, pas une compétition de vitesse.
-
-### Vocabulaire
-
-Un identifiant sert à reconnaître une observation. Il permet de rattacher un score à la bonne ligne même quand les tableaux ne sont pas dans le même ordre.
-
-CSV est un format de texte qui représente un tableau, avec des séparateurs entre les valeurs et des lignes pour les observations.
-
-Le refit réentraîne le candidat déjà choisi, avec ses réglages figés, sur les données de développement prévues pour la livraison.
-
-La surveillance suit des indicateurs définis dans le temps. Mesurer la qualité prédictive exige de relier les scores aux vrais résultats disponibles.
+Nous suivons huit étapes et six missions, avec une décision personnelle avant la discussion. Nous gardons une trace du choix, de sa preuve et de sa limite.
 
 Question à expliquer : Peut-on ignorer un contrôle raté pour finir la démonstration ?
 
@@ -80,13 +50,19 @@ Suivez les cinq étapes de gauche à droite. Python sert à lire et préparer le
 
 ### Vocabulaire
 
-ML signifie machine learning, ou apprentissage automatique : apprendre une règle à partir d’exemples pour produire des réponses sur d’autres observations.
-
 Une validation évalue un candidat sur des lignes tenues à l’écart de son apprentissage. Si nous utilisons ces résultats pour choisir, ils font partie du développement.
+
+Un identifiant sert à reconnaître une observation. Il permet de rattacher un score à la bonne ligne même quand les tableaux ne sont pas dans le même ordre.
 
 Un chemin indique où se trouve un fichier. La racine du laboratoire est son dossier de départ, à partir duquel nous retrouvons notamment notebooks et mllab.
 
+Un candidat est une solution que nous évaluons. Sa configuration fixe sa famille de modèle et ses hyperparamètres pour cet essai.
+
 Une jointure relie des tableaux à partir d’une clé commune. Ici, nous utilisons l’identifiant pour donner chaque score à son observation.
+
+La surveillance suit des indicateurs définis dans le temps. Mesurer la qualité prédictive exige de relier les scores aux vrais résultats disponibles.
+
+Un hyperparamètre est un réglage choisi avant l’apprentissage, puis conservé pendant cet apprentissage.
 
 Une clé nomme un champ, comme montant. Le schéma décrit les champs attendus et les contraintes que leurs valeurs doivent respecter.
 
@@ -98,6 +74,12 @@ Scène fictive. Les objets sont corrects, les destinataires sont inversés.
 
 Le livreur a transporté les bons objets, mais deux personnes reçoivent le colis de l’autre. Personne ne peut conclure que tout va bien parce que le nombre de colis est correct. Une prédiction possède aussi un destinataire. Si nous collons la colonne des scores au mauvais ordre d’identifiants, nous livrons le score d’un paiement à un autre. Le modèle peut être resté identique. Le système est pourtant faux. Nous allons voir l’erreur sur trois lignes, puis contrôler le vrai CSV.
 
+### Vocabulaire
+
+CSV est un format de texte qui représente un tableau, avec des séparateurs entre les valeurs et des lignes pour les observations.
+
+Le refit réentraîne le candidat déjà choisi, avec ses réglages figés, sur les données de développement prévues pour la livraison.
+
 Question à expliquer : Le nombre de colis suffit-il à prouver la livraison ?
 
 ## 5. D1 · Lire le choix avant de réentraîner — D1
@@ -108,13 +90,19 @@ Ouvrez le notebook AML zéro six et le repère D1. Le code refuse de poursuivre 
 
 ### Vocabulaire
 
+La référence, ou baseline, est la solution de départ dont nous mesurons le résultat pour juger les autres propositions.
+
 Un fit est un appel d’apprentissage. Il ajuste un modèle sur les données transmises à cet appel.
+
+Une classe est une catégorie à prédire. Le label est la réponse connue pour un exemple, par exemple fraude ou absence de fraude. La vérité terrain désigne cette réponse de référence.
 
 Une empreinte SHA-256 est un résumé calculé à partir du contenu d’un fichier ou d’une liste. Elle permet de comparer ce contenu à une valeur attendue.
 
 JSON est un format de texte qui conserve des clés et des valeurs, par exemple le nom du candidat choisi et ses réglages.
 
 Une moyenne pondérée combine des valeurs selon leur poids. Avec deux poids de 0,5, nous additionnons les deux scores puis divisons par deux.
+
+Une catégorie est une modalité comme action ou comédie. Son nom ne définit pas un ordre numérique. Une catégorie inconnue n’existait pas dans les exemples d’apprentissage.
 
 https://github.com/MathieuDWeill/ai-course-student/blob/main/course/seances/AML_06.md
 
@@ -126,7 +114,7 @@ Exemple fictif : mêmes trois lignes, deux attributions incorrectes
 
 Les trois personnes de gauche sont Lina dix-huit, Sam douze et Noé vingt-sept. À droite, les scores arrivent dans l’ordre Sam, Lina, Noé. Si nous les collons par position, Lina reçoit 0,9 et Sam reçoit 0,1. Les deux étiquettes orange signalent l’inversion. Nous devons regarder les identifiants pour reconstruire Lina 0,1, Sam 0,9 et Noé 0,3. La longueur de trois lignes ne pouvait pas détecter cette erreur.
 
-Question à expliquer : Quel score doit suivre id 18 ?
+Question à expliquer : Le contrat attend Lina 18, Sam 12, Noé 27. Les scores arrivent dans l’ordre ci-dessous. Reconstituez la bonne sortie.
 
 ## 7. D2 · La jointure corrige le destinataire — D2
 
@@ -160,6 +148,10 @@ NaN représente une valeur numérique absente ou indéfinie. Un nombre fini excl
 
 Une soumission transmet un fichier de prédictions à la compétition. Le leaderboard est son classement, calculé selon les règles de la plateforme.
 
+Local signifie que le calcul se déroule sur notre machine ou dans notre environnement de travail. Distant signifie qu’il se déroule sur une autre machine, comme un service Kaggle.
+
+Kaggle est une plateforme qui héberge notamment des jeux de données, des notebooks et des compétitions où les participants comparent leurs prédictions.
+
 Question à expliquer : Pourquoi ne pas exporter seulement 0 ou 1 ?
 
 ## 9. Réapprendre le candidat déjà choisi — D3
@@ -179,6 +171,10 @@ Dans le vocabulaire ML, train désigne les lignes autorisées pour apprendre. Le
 La ROC-AUC mesure le classement des deux classes à partir des scores. En binaire, elle correspond aux paires positif-négatif correctement ordonnées, avec une demi-contribution des égalités. Elle ne donne pas un pourcentage de décisions correctes.
 
 La régularisation pénalise certaines solutions pendant l’apprentissage. Dans notre régression logistique, un C plus petit impose une pénalisation plus forte des grands coefficients.
+
+Un pipeline enchaîne les transformations des entrées puis le modèle dans un même objet, avec les règles apprises à conserver pour les futures prédictions.
+
+L’inférence applique un modèle déjà entraîné pour produire des sorties. Predict_proba renvoie ici les scores estimés des classes.
 
 Le bundle rassemble les éléments de cette version. Sérialiser sauvegarde un objet dans un fichier. Joblib est l’outil utilisé ici pour conserver le pipeline. Nous rechargeons seulement des fichiers de provenance approuvée.
 
@@ -236,6 +232,8 @@ Null dans JSON et None dans Python représentent ici une valeur non renseignée.
 
 Un booléen vaut vrai ou faux. Dans notre contrôle des montants, vrai n’est pas accepté comme un montant égal à un.
 
+Une API est une interface qui définit comment un programme peut demander une opération ou une information à un autre programme.
+
 Question à expliquer : Une clé absente et une valeur null sont-elles la même chose ?
 
 ## 13. Le nombre a besoin de son unité — F2
@@ -244,7 +242,7 @@ Exemple fictif : 20 € et 2 000 centimes désignent le même achat
 
 Les deux étiquettes de gauche décrivent le même achat dans deux unités. La règle du milieu attend des euros. La ligne du haut conserve vingt euros et calcule deux euros vingt de frais. La ligne du bas lit à tort deux mille euros et calcule vingt-deux euros de frais. Le texte rouge signale la confusion d’unité. Une valeur numérique conforme à son type peut donc porter le mauvais sens.
 
-Question à expliquer : Pourquoi Python accepte-t-il les deux entrées ?
+Question à expliquer : La règle attend des euros : 2 € fixes plus 1 % du montant. Calculez les frais pour 20 €, puis ceux obtenus si 2 000 centimes sont lus à tort comme 2 000 €.
 
 ## 14. D4 · Une entrée valide donne trois scores — D4
 
@@ -288,7 +286,11 @@ Le programme séparé doit relire les fichiers de livraison
 
 L’ordinateur de gauche représente le noyau du notebook et les variables qu’il garde. Le cadre séparé de droite représente un nouveau processus Python. Il ne reçoit pas les variables déjà en mémoire. Il reçoit des chemins, lit le bundle et l’entrée, puis écrit ses résultats. Nous vérifions ainsi l’indépendance vis-à-vis du noyau, dans le même environnement logiciel utilisé pour le cours.
 
-Question à expliquer : Quel objet le nouveau processus ne peut-il pas reprendre dans votre noyau ?
+### Vocabulaire
+
+Un processus est un programme en cours d’exécution. Un nouveau processus Python ne possède pas les variables déjà calculées dans le noyau du notebook.
+
+Question à expliquer : Indiquez vrai ou faux pour les trois affirmations sur un nouveau processus Python.
 
 ## 18. D6 · Un programme séparé utilise la livraison — D6
 
@@ -417,7 +419,7 @@ Les trois résultats attendus de D8 sont 200, 200 et 422
 
 Le trajet du haut rappelle que health doit répondre deux cents quand notre version est chargée. Le trajet du milieu envoie une entrée correcte et attend deux cents avec les scores. Le trajet du bas envoie une entrée invalide et attend quatre cent vingt-deux. Nous testons ces trois comportements, car un programme qui refuse toutes les demandes n’est pas correct non plus. Les schémas sont simplifiés, les entrées complètes restent celles de D8.
 
-Question à expliquer : Quelle seule modification faites-vous, et quelle réponse attendez-vous ?
+Question à expliquer : Le contrat complet exige toutes les clés et accepte null dans une colonne numérique imputée. Pour chaque entrée, prévoyez 200 ou 422.
 
 ## 28. Afficher la documentation dans le navigateur — D8
 
@@ -453,7 +455,7 @@ Une distribution décrit la répartition des valeurs. Un histogramme montre les 
 
 Une dérive ou un décalage signifie ici qu’une propriété des données ou du système change. Un changement d’entrée ne démontre pas à lui seul une baisse de qualité prédictive.
 
-Question à expliquer : Avez-vous déjà la preuve que le modèle est devenu moins bon ?
+Question à expliquer : Les deux lots contiennent cent demandes chacun. Sans avis utilisateurs, quelles affirmations pouvez-vous soutenir ?
 
 ## 31. Voir un changement dans les entrées — D9
 
@@ -547,7 +549,7 @@ Jeu de rôle fictif. Défendre une action avec les preuves disponibles.
 
 Chaque trinôme présente un incident et une décision : un CSV inversé, une mauvaise unité, un refus d’entrée ou un changement de public sans labels. Un membre joue le client, un autre l’ingénieur et le troisième la personne qui vérifie les preuves. Le client décrit une conséquence concrète. L’ingénieur propose une action. Le vérificateur dit ce que nous savons et ce qui manque. Nous ne récompensons pas la réponse la plus spectaculaire. Nous cherchons une action compatible avec la cause et avec les preuves.
 
-Question à expliquer : Quelle action pouvez-vous défendre sans inventer un résultat absent ?
+Question à expliquer : Chaque trinôme propose la première action pour son incident. Un membre décrit le problème, un autre décide, le troisième nomme la preuve manquante.
 
 ## 41. Le bilan individuel du parcours ML
 

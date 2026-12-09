@@ -59,3 +59,7 @@ Importer `templates/KAGGLE_AML_05.ipynb` dans un nouveau notebook Kaggle privé.
 ## Situations de vie F1 à F3
 
 Les trois situations sont regroupées avant D1 dans le fichier, mais se jouent au fil de la projection, au signal du professeur. Chaque cellule F est indépendante du parcours de compétition. Écrire une prévision, voter ou justifier, puis exécuter. Les valeurs sont fictives et ne sélectionnent aucun modèle du tournoi Kaggle. Les fits du parcours D restent inchangés.
+
+## Les missions accompagnées
+
+Ouvrir [MISSIONS_J5.pdf](MISSIONS_J5.pdf). Garder une réponse personnelle avant chaque discussion et compléter la preuve après vérification. La fiche comporte six missions, avec les repères du notebook. Le professeur donne les temps et fait tourner les rôles du trinôme.

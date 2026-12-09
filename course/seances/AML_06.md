@@ -30,3 +30,7 @@ Les notebooks étudiants ont été exécutés dans des noyaux neufs sur CPU avec
 ## Situations pour comprendre et décider
 
 La projection comprend maintenant des votes, des cas de vie fictifs et des démonstrations F1 à F3, reliés au parcours D1 à D12. Colis inversés, erreur euros/centimes, changement de public au cinéma et tests de l’API locale. Les chiffres de ces cas sont fictifs ; ils ne constituent pas les résultats de la compétition.
+
+### Missions accompagnées
+
+[Fiche des six missions (3 pages)](../../usecase/MyLittleMLLab/MISSIONS_J6.pdf). Chacun note sa décision avant la discussion, puis la preuve obtenue après vérification. La fiche est également incluse dans le kit.
