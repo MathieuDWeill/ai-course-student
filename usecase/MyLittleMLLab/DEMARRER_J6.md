@@ -1,14 +1,17 @@
-# Démarrer J6 — Livrer un système vérifiable
+# Démarrer J6 - Une compétition Kaggle avec QUID
 
 Conception pédagogique : Mathieu Weill.
 
-## Installation accompagnée PC et Mac
+## À ouvrir
 
-Télécharger le kit de la séance depuis `kits`, puis l’extraire **dans un nouveau dossier**. Ne pas écraser le laboratoire qui contient vos runs J1 à J4. Le kit comprend `mllab`, `notebooks`, `templates` et les dépendances ; aucun `git pull` n’est nécessaire.
+1. `notebooks/AML_06_atelier.ipynb` : parcours C0 à C4.
+2. `MISSIONS_J6.pdf` : les quatre points de contrôle.
+3. `lectures/AML_06_cours.pdf` : explications rédigées.
+4. `lectures/AML_Revision_10_Questions.pdf` : les réponses à apprendre pour l’écrit.
 
-Dans un terminal ouvert dans le dossier `MyLittleMLLab` extrait :
+Télécharger le kit J6, puis extraire dans un nouveau dossier. Aucun git pull requis. Le nouveau parcours ne dépend pas de runs/J5. Conserver vos anciens dossiers séparément.
 
-**Windows (PowerShell)**
+## PC Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -16,7 +19,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m jupyter lab
 ```
 
-**macOS / Linux**
+## macOS ou Linux
 
 ```bash
 python3 -m venv .venv
@@ -24,64 +27,35 @@ python3 -m venv .venv
 ./.venv/bin/python -m jupyter lab
 ```
 
-Choisir le noyau Python de ce nouvel environnement. Les calculs utilisent le CPU, sans PyTorch ni GPU pour ces deux séances. Si vous gardez votre laboratoire existant, ajouter les deux nouveaux modules `mllab/experiments_j56.py`, `mllab/delivery_j56.py`, `api_j6.py`, les notebooks et les dépendances du kit ; la voie recommandée reste le dossier neuf.
+Ouvrir Jupyter depuis le dossier MyLittleMLLab extrait. Choisir le noyau Python de cet environnement.
 
-## Les données restent les données officielles
+## Le contrat de la journée
 
-Après obtention personnelle et autorisée des CSV de `playground-series-s6e11`, placer :
+Choisir une compétition accessible, faire valider QUID et le protocole, mesurer une référence, tester des améliorations, réaliser une soumission puis défendre la décision. Les règles et la disponibilité de la soumission se vérifient dans la compétition choisie. Aucun classement entre scores de compétitions différentes.
 
-```text
-data/competitions/playground-series-s6e11/train.csv
-data/competitions/playground-series-s6e11/test.csv
-data/competitions/playground-series-s6e11/sample_submission.csv
-```
+Le notebook démarre en **DEMO fictive** pour vérifier le parcours. Le CSV DEMO ne doit jamais être soumis. Pour votre compétition, passer DEMO=False et compléter cible, chemins, métrique, split et justification. PROTOCOL_APPROVED=True uniquement après le point C1.
 
-Vous pouvez recopier ces trois fichiers depuis votre laboratoire J3/J4. Ils ne sont pas redistribués dans le kit. Une erreur de fichiers absents doit être corrigée avant D1 ; ne pas substituer un dataset simulé. Le profil classe utilise au plus 15 000 lignes train et trois folds fixes.
+Gabarit fourni : CSV tabulaires, une cible, un identifiant unique, sample_submission avec exactement l’identifiant puis la cible, et mêmes identifiants dans le même ordre que le test. Accuracy, F1 macro, ROC AUC binaire, MAE, RMSE ou RMSLE selon la compétition. Autre format, probabilité multiclasse, texte ou image : adapter avec le professeur avant les entraînements. Une colonne à plus de 500 catégories impose une adaptation du prétraitement.
 
-## Comment suivre la projection
+Placer vos données autorisées dans `data/ma_competition/` ou adapter les chemins. La compétition peut demander d’autres noms ou formats. Les données réelles ne sont pas redistribuées dans le kit.
 
-Chaque repère **D1 à D12** correspond à une section nommée du notebook. Il ne désigne pas le compteur `In[n]` qui augmente à chaque exécution. Lire l’objectif, prévoir une sortie, exécuter au signal, puis expliquer une valeur avant de continuer. Si le noyau redémarre, les variables disparaissent : reprendre les cellules dans l’ordre.
+## Les quatre contrôles
 
-## Reprendre J5 avant J6
+- **C1 :** QUID, accès, métrique, format et split validés.
+- **C2 :** référence, premier modèle, CSV contrôlé et première soumission ou blocage documenté.
+- **C3 :** journal d’essais comparables, hypothèses et décision provisoire.
+- **C4 :** version figée, soumission finale, dossier et soutenance QUID.
 
-Dans le nouveau laboratoire, recopier `runs/J5` issu de votre J5 validé. Les CSV officiels doivent être identiques. Si `decision.json` manque, terminer J5 ; ne pas créer manuellement un gagnant. Ouvrir `notebooks/AML_06_atelier.ipynb` et exécuter D1 à D12 dans l’ordre.
+Les sorties locales se trouvent dans `runs/J6_competition`. Aucun accès distant automatique. Déposer le CSV réel dans l’interface de la compétition et conserver le statut et le score effectivement reçus. Un blocage externe reste documenté, sans score inventé.
 
-J6 réentraîne uniquement le candidat retenu (un modèle, ou deux pour la moyenne), sauvegarde le pipeline complet et teste le rechargement dans un nouveau processus. Le bundle `runs/J6/release` dépend des versions enregistrées ; s’il vient d’un autre environnement incompatible, reconstruire avec la décision et les données autorisées. Ne charger que des artefacts créés ou approuvés dans un contexte de confiance.
+## À remettre
 
-## L’API locale : d’abord D8, ensuite le navigateur
+Notebook, README de reproduction, journal_QUID.json, experiences.csv, CSV final et preuve du statut Kaggle, support de soutenance QUID, bilan individuel. Retirer les secrets et respecter les règles de redistribution des données. Chacun explique une décision. Les rôles pilote, vérificateur et rapporteur tournent.
 
-D8 teste les routes avec TestClient, sans ouvrir de port. Les réponses attendues sont 200 pour `/health`, 200 pour un batch valide et 422 pour un batch invalide.
+## Option après le projet
 
-Pour afficher la même application dans le navigateur, ouvrir un **second terminal** à la racine du laboratoire après D3/D4 :
+L’ancien atelier de livraison et API reste dans `notebooks/AML_06_livraison_option.ipynb`, avec `DEMARRER_J6_LIVRAISON_OPTION.md`. Il dépend des artefacts J5 et de ses données officielles. Il ne fait pas partie du parcours obligatoire de la compétition libre.
 
-Windows :
+## Limites de vérification
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn api_j6:app --host 127.0.0.1 --port 8006
-```
-
-macOS/Linux :
-
-```bash
-./.venv/bin/python -m uvicorn api_j6:app --host 127.0.0.1 --port 8006
-```
-
-Ouvrir **http://127.0.0.1:8006/docs**. Tester `GET /health`. Pour `POST /predictions`, choisir « Try it out », copier le contenu **complet** de `runs/J6/release/exemple_entree.json` dans le corps de requête, puis exécuter. Le résultat contient trois scores et l’empreinte du modèle. Retirer une clé dans une copie pour constater le refus 422. Arrêter avec Ctrl+C dans le terminal du serveur. Si le port est occupé, choisir 8007 et adapter l’URL ; le test D8 reste disponible.
-
-L’API écoute uniquement sur la machine locale ; elle n’est pas une plateforme de production authentifiée. TestClient ne mesure pas une latence réseau.
-
-## Reproduire sans API
-
-D6 affiche la commande exacte pour recharger le bundle avec le Python du notebook. Le module `mllab.delivery_j56` prend `--bundle`, `--input` et `--output`. Le nouveau processus doit retrouver les scores dans la tolérance indiquée. Pour un autre poste, installer les dépendances, extraire le paquet et conserver l’arborescence avec `mllab` et `release`.
-
-## À remettre et à expliquer
-
-Conserver `runs/J6/livraison_J6.zip`, `submission_J6.csv`, la politique de surveillance et le bilan. Le paquet contient le pipeline, le manifeste, l’exemple, les versions, le code utile et la fiche modèle. Aucun dataset brut ni identifiant secret n’y figure. Le CSV reste local ; ne pas confondre création, contrôle, soumission et performance en entreprise.
-
-## Situations de vie F1 à F3
-
-Les trois situations sont regroupées avant D1 dans le fichier, mais se jouent au fil de la projection, au signal du professeur. Chaque cellule F est indépendante du parcours de compétition. Écrire une prévision, voter ou justifier, puis exécuter. Les valeurs sont fictives et ne sélectionnent aucun modèle du tournoi Kaggle. Les fits du parcours D restent inchangés.
-
-## Les missions accompagnées
-
-Ouvrir [MISSIONS_J6.pdf](MISSIONS_J6.pdf). Garder une réponse personnelle avant chaque discussion et compléter la preuve après vérification. La fiche comporte six missions, avec les repères du notebook. Le professeur donne les temps et fait tourner les rôles du trinôme.
+Le notebook générique est vérifié localement avec des données fictives de contrôle. Cela ne valide pas les données, la métrique ou la soumission de toute compétition choisie. La compétition réelle passe donc par le point C1. Aucun score Kaggle distant n’est produit ou certifié par ces tests locaux.

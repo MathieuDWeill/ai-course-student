@@ -123,3 +123,8 @@ Vous pouvez lire le cours et faire les calculs des six paiements sur la fiche, s
 - [J6 : contrat, livraison et API locale](DEMARRER_J6.md) — [kit étudiant complet](../../kits/MyLittleMLLab_J6.zip).
 
 Chaque journée propose un notebook D1 à D12, une projection sans notes professeur, un cours PDF et un PDF des diapositives. J6 reprend le dossier `runs/J5` ; les données officielles ne sont pas incluses.
+
+
+## J6 - Projet final QUID
+
+[Guide J6](DEMARRER_J6.md). Compétition choisie, référence, essais, soumission et soutenance. [Révisions de l’écrit](lectures/AML_Revision_10_Questions.pdf). L’atelier livraison/API est une option séparée.
