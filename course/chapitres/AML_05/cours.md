@@ -564,8 +564,8 @@ Question à expliquer : Peut-on écrire un score Kaggle public dans ce billet ?
 
 ## 44. Quelle preuve défend votre choix ? — D12
 
-J6 : transmettre le choix et vérifier son utilisation
+J6 : choisir une compétition et défendre sa démarche avec QUID
 
-Revenons à notre personne qui attend son film. Au début, nous aurions pu choisir le plus grand score du tableau. Maintenant, nous demandons à quel usage il répond, sur quelles lignes il a été comparé et ce qu’il coûte. Nous savons aussi conserver une référence quand les essais ne justifient pas de la remplacer. Gardez votre choix, sa preuve et sa limite. Dans J6, nous allons vérifier si quelqu’un d’autre peut réellement utiliser ce que nous avons choisi.
+Revenons à notre personne qui attend son film. Au début, nous aurions pu choisir le plus grand score du tableau. Maintenant, nous demandons à quel usage il répond, sur quelles lignes il a été comparé et ce qu’il coûte. Nous savons aussi conserver une référence quand les essais ne justifient pas de la remplacer. Gardez cette méthode. Dans J6, vous choisirez une compétition Kaggle et vous défendrez votre démarche avec QUID.
 
-Question à expliquer : Quelle est la première action de J6 ?
+Question à expliquer : Quelle est la première étape du projet de compétition de J6 ?
