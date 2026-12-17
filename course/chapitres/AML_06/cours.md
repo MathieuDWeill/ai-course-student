@@ -15,7 +15,7 @@ Cadrage : 45 min et référence : 60 min
 Expériences : 120 min et finalisation : 45 min
 Soutenances : 90 min et bilan : 30 min
 
-Les durées affichées totalisent sept heures pédagogiques, hors pauses. Le cadrage comprend notre introduction. Le temps d’expérimentation comprend des retours collectifs, pas deux heures sans accompagnement. Avec douze étudiants, je propose quatre trinômes. Pendant les soutenances, chaque groupe dispose de quinze minutes de présentation et cinq minutes de questions. Les dix minutes restantes servent au lancement des passages et à la synthèse des quatre présentations.
+Les durées affichées totalisent sept heures pédagogiques, hors pauses. Le cadrage comprend notre introduction. Le temps d’expérimentation comprend des retours collectifs, pas deux heures sans accompagnement. Avec douze étudiants, je propose six binômes. Pendant les soutenances, chaque groupe dispose de quinze minutes de présentation et cinq minutes de questions. Les dix minutes restantes servent au lancement des passages et à la synthèse des quatre présentations.
 
 ### Vocabulaire
 
@@ -23,11 +23,12 @@ Un point de contrôle est un arrêt où nous examinons une preuve avant de pours
 
 Question à expliquer : À quel moment faut-il produire une première soumission ?
 
-## 3. De Python à une décision défendable — Récapitulatif
+## 3. J5 : que permettent vos résultats ? — Récapitulatif
 
-Python : charger, inspecter, transformer
-ML avancé : séparer, comparer, vérifier
-Aujourd’hui : transférer cette méthode à un autre problème
+Question et protocole conservés ?
+Quel candidat bat votre référence ?
+Une preuve, une erreur évitée, une limite
+Que réutilisez-vous dans votre compétition ?
 
 Dans Python pour la data science, vous avez appris à lire des tableaux et à poser une question. Dans les premières séances de ML avancé, vous avez appris à éviter une comparaison trompeuse. J5 a ajouté le budget et le journal d’expériences. Aujourd’hui, vous réutilisez cette démarche sur un problème que vous choisissez. Vous pouvez reprendre une fonction déjà écrite, mais vous devez expliquer ce qu’elle fait et pourquoi elle convient aux nouvelles données.
 
@@ -54,8 +55,8 @@ Question à expliquer : Où place-t-on le choix du split dans QUID ?
 
 ## 5. Chacun laisse une trace — Organisation
 
-Quatre trinômes pour douze étudiants
-Pilote, vérificateur, rapporteur : rôles tournants
+Six binômes pour douze étudiants
+Pilote et vérificateur : rôles alternés
 Chacun explique une décision pendant la soutenance
 
 Le pilote manipule. Le vérificateur contrôle les données, les identifiants et le protocole. Le rapporteur tient le journal et prépare l’explication. Changez de rôle après la référence puis après la première amélioration. Chaque étudiant écrit une décision personnelle et la preuve qui la soutient. Je peux interroger chacun sur le split, la métrique ou une erreur. Copilot peut vous aider à écrire du code. Vous restez responsables de son fonctionnement et de son explication.
@@ -369,10 +370,10 @@ Question à expliquer : Quel élément distingue un réglage d’un paramètre a
 
 Écrire l’hypothèse avant le fit
 Pilote : exécuter
-Vérificateur : contrôler le protocole
-Rapporteur : consigner le résultat
+Vérificateur : contrôler et tenir le journal
+Échanger les rôles après l’essai
 
-Nous lançons trente minutes de travail accompagné. Pendant les cinq premières minutes, chaque groupe écrit son hypothèse. Dans les dix minutes suivantes, le pilote lance et le vérificateur contrôle le split. Je passe auprès des quatre groupes. À vingt minutes, chacun écrit ce que le résultat permet de conclure. Dans les cinq dernières minutes, le rapporteur complète le journal et les rôles tournent. Si un calcul dure trop longtemps, nous réduisons son coût au lieu d’en lancer plusieurs en parallèle sans contrôle.
+Nous lançons trente minutes de travail accompagné. Pendant les cinq premières minutes, chaque groupe écrit son hypothèse. Dans les dix minutes suivantes, le pilote lance et le vérificateur contrôle le split. Je passe auprès des six binômes. À vingt minutes, chacun écrit ce que le résultat permet de conclure. Dans les cinq dernières minutes, le rapporteur complète le journal et les rôles tournent. Si un calcul dure trop longtemps, nous réduisons son coût au lieu d’en lancer plusieurs en parallèle sans contrôle.
 
 ### Vocabulaire
 
@@ -492,7 +493,7 @@ Univers : données et séparation
 Indicateurs : référence, essais et scores
 Décision : choix final, limites et prochaine expérience
 
-Votre soutenance peut tenir dans quatre à six diapositives. Consacrez une partie à chaque lettre de QUID. Montrez un tableau d’expériences lisible avec le sens de la métrique. Ajoutez la preuve de la soumission et votre limite principale. Les trois membres parlent et chacun explique une décision. Évitez une visite de toutes les cellules. Le public doit comprendre comment les expériences ont changé votre décision. Une démonstration courte peut compléter le récit, mais les captures doivent permettre de continuer si la connexion tombe.
+Votre soutenance peut tenir dans quatre à six diapositives. Consacrez une partie à chaque lettre de QUID. Montrez un tableau d’expériences lisible avec le sens de la métrique. Ajoutez la preuve de la soumission et votre limite principale. Les deux membres parlent et chacun explique une décision. Évitez une visite de toutes les cellules. Le public doit comprendre comment les expériences ont changé votre décision. Une démonstration courte peut compléter le récit, mais les captures doivent permettre de continuer si la connexion tombe.
 
 ### Vocabulaire
 
@@ -530,12 +531,12 @@ Une conclusion relie les faits observés à une décision et précise la portée
 
 Question à expliquer : Quelle réserve reste utile même après un bon score ?
 
-## 37. Les soutenances commencent — Oral
+## 37. Binôme 1 : présentez votre QUID — Oral 1
 
-Quatre groupes : 20 minutes chacun
-15 minutes de présentation, 5 de questions
-Chaque membre explique une décision
-Les autres groupes préparent une question
+10 minutes de présentation, 5 de questions
+Question et univers
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Nous allons écouter les quatre groupes. Le chronomètre sert à donner le même temps à chacun. Pendant un passage, les autres écrivent une question qui porte sur QUID. Nous cherchons à comprendre la démarche et à identifier une limite constructive. Je peux adresser une question à n’importe quel membre. Les scores entre compétitions ne servent pas à classer les groupes. La qualité de l’explication dépend de la cohérence du protocole et des preuves.
 
@@ -545,12 +546,12 @@ Une question constructive cherche une précision qui peut changer l’interprét
 
 Question à expliquer : Que regarder avant de juger un score ?
 
-## 38. Premier groupe : racontez votre QUID — Oral 1
+## 38. Binôme 2 : présentez votre QUID — Oral 2
 
+10 minutes de présentation, 5 de questions
 Question et univers
-Indicateurs et expériences
-Décision et limites
-Questions du public
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Inviter le premier groupe. Pendant la présentation, noter une preuve pour chaque lettre de QUID. À quinze minutes, ouvrir cinq minutes de questions. Demander à un membre qui a moins parlé : pourquoi votre split représente-t-il les cas que vous voulez prédire ? Si la réponse manque, faire reformuler avec un exemple de ligne. Terminer en citant un point solide et une amélioration précise. Ne pas comparer son score à celui d’une autre compétition.
 
@@ -560,12 +561,12 @@ Le lien entre univers et split indique sur quels cas nouveaux l’évaluation es
 
 Question à expliquer : Pourquoi ce split ?
 
-## 39. Deuxième groupe : montrez votre comparaison — Oral 2
+## 39. Binôme 3 : présentez votre QUID — Oral 3
 
-Même protocole pour les essais ?
-Référence effectivement mesurée ?
-Amélioration réellement observée ?
-Limite explicitement annoncée ?
+10 minutes de présentation, 5 de questions
+Question et univers
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Inviter le deuxième groupe. Je cherche une comparaison dont les deux lignes du tableau utilisent la même métrique et les mêmes observations. Si le protocole a changé, demander ce qui reste interprétable. Faire parler le membre chargé de la vérification. La question principale est : quelle expérience a changé votre avis ? Une expérience négative bien comprise peut être une bonne réponse. Donner un retour court lié à la preuve montrée.
 
@@ -575,12 +576,12 @@ Une interprétation précise indique ce que le résultat permet et ne permet pas
 
 Question à expliquer : Quelle expérience a changé votre décision ?
 
-## 40. Troisième groupe : défendez votre choix — Oral 3
+## 40. Binôme 4 : présentez votre QUID — Oral 4
 
-Pourquoi ce candidat final ?
-Que coûte-t-il ?
-Que disent les erreurs ?
-Quelle autre décision serait raisonnable ?
+10 minutes de présentation, 5 de questions
+Question et univers
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Inviter le troisième groupe. Demander pourquoi le choix final est cohérent avec leur règle initiale. Un score légèrement inférieur peut être acceptable si le groupe avait annoncé un critère de coût ou de simplicité et le mesure. Si les critères ont évolué, le groupe doit le reconnaître et expliquer pourquoi. Demander à un autre membre de commenter une erreur concrète. Valoriser la précision plutôt que la certitude.
 
@@ -590,12 +591,12 @@ Le coût peut inclure le temps, la mémoire et le nombre d’entraînements réa
 
 Question à expliquer : Quel compromis avez-vous effectivement mesuré ?
 
-## 41. Quatrième groupe : dites ce qui reste incertain — Oral 4
+## 41. Binôme 5 : présentez votre QUID — Oral 5
 
-Quel écart local et public ?
-Quelle limite du jeu de données ?
-Quelle prochaine expérience ?
-Que faudrait-il pour un usage réel ?
+10 minutes de présentation, 5 de questions
+Question et univers
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Inviter le quatrième groupe. Demander ce qu’il faudrait encore vérifier avant un usage réel. Une compétition peut fournir un objectif simplifié et des données sélectionnées. Un score ne détermine pas automatiquement une action responsable. Faire préciser la prochaine expérience, son coût et son critère de réussite. Terminer par un retour sur la cohérence de QUID et la qualité des preuves.
 
@@ -605,12 +606,12 @@ L’incertitude désigne ce que les données et l’expérience présentes ne pe
 
 Question à expliquer : Quelle prochaine expérience serait la plus informative ?
 
-## 42. Écoutons ce que les expériences ont changé — Synthèse
+## 42. Binôme 6 : présentez votre QUID — Oral 6
 
-Un choix de split qui a compté
-Une référence difficile à battre
-Un essai décevant mais utile
-Une décision différente après mesure
+10 minutes de présentation, 5 de questions
+Question et univers
+Indicateurs, référence et expériences
+Décision, preuves et limites
 
 Nous disposons de cinq minutes pour mettre les quatre démarches en regard. Je demande un exemple réel de changement d’avis. Nous comparons les raisonnements, sans aligner les scores bruts entre compétitions. Faire nommer un choix transférable au prochain problème : séparer par groupe, vérifier une colonne, limiter un calcul ou conserver un essai échoué. Si un thème est absent des projets, le rappeler sans prétendre qu’il a été démontré aujourd’hui.
 

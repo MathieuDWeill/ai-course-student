@@ -50,7 +50,7 @@ Les sorties locales se trouvent dans `runs/J6_competition`. Aucun accès distant
 
 ## À remettre
 
-Notebook, README de reproduction, journal_QUID.json, experiences.csv, CSV final et preuve du statut Kaggle, support de soutenance QUID, bilan individuel. Retirer les secrets et respecter les règles de redistribution des données. Chacun explique une décision. Les rôles pilote, vérificateur et rapporteur tournent.
+Notebook, README de reproduction, journal_QUID.json, experiences.csv, CSV final et preuve du statut Kaggle, support de soutenance QUID, bilan individuel. Retirer les secrets et respecter les règles de redistribution des données. Chacun explique une décision. Les rôles pilote et vérificateur qui tient le journal tournent.
 
 ## Option après le projet
 
