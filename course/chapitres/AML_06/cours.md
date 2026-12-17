@@ -15,7 +15,7 @@ Cadrage : 45 min et référence : 60 min
 Expériences : 120 min et finalisation : 45 min
 Soutenances : 90 min et bilan : 30 min
 
-Les durées affichées totalisent sept heures pédagogiques, hors pauses. Le cadrage comprend notre introduction. Le temps d’expérimentation comprend des retours collectifs, pas deux heures sans accompagnement. Avec douze étudiants, je propose six binômes. Pendant les soutenances, chaque groupe dispose de quinze minutes de présentation et cinq minutes de questions. Les dix minutes restantes servent au lancement des passages et à la synthèse des quatre présentations.
+Nous commençons par vingt minutes de reprise de J5, incluses dans le cadrage. L’écrit dure trente minutes. Les six binômes disposent chacun de dix minutes d’exposé puis de cinq minutes de questions, soit quatre-vingt-dix minutes au total. Les temps d’atelier comprennent nos points de contrôle. Les pauses s’ajoutent aux sept heures pédagogiques.
 
 ### Vocabulaire
 
@@ -30,13 +30,13 @@ Quel candidat bat votre référence ?
 Une preuve, une erreur évitée, une limite
 Que réutilisez-vous dans votre compétition ?
 
-Dans Python pour la data science, vous avez appris à lire des tableaux et à poser une question. Dans les premières séances de ML avancé, vous avez appris à éviter une comparaison trompeuse. J5 a ajouté le budget et le journal d’expériences. Aujourd’hui, vous réutilisez cette démarche sur un problème que vous choisissez. Vous pouvez reprendre une fonction déjà écrite, mais vous devez expliquer ce qu’elle fait et pourquoi elle convient aux nouvelles données.
+Hier, vous avez travaillé en autonomie. Ouvrez votre bilan QUID et votre tableau de J5. Je souhaite comprendre votre raisonnement. Un binôme rappelle le budget et les quatorze fits prévus. Un autre explique les folds et le prétraitement. Deux binômes commentent leur gagnant et la comparaison à la référence. Les deux derniers expliquent le coût de prédiction et une limite. Dans l’exécution locale du support, la référence logistique avec C égal à zéro virgule un reste devant et la moyenne fixe ne la dépasse pas. Si vos résultats diffèrent, nous vérifions les données, le split, la métrique et les réglages. Nous ne remplaçons pas votre sortie par celle du cours. Le point important est votre décision justifiée, même si vous conservez la référence.
 
 ### Vocabulaire
 
 Transférer une méthode signifie réutiliser un raisonnement en vérifiant les hypothèses du nouveau problème.
 
-Question à expliquer : Qu’est-ce qui reste identique quand la compétition change ?
+Question à expliquer : Quel résultat de J5 a changé votre décision, et sur quelle preuve ?
 
 ## 4. QUID guide chaque choix — QUID
 
@@ -59,7 +59,7 @@ Six binômes pour douze étudiants
 Pilote et vérificateur : rôles alternés
 Chacun explique une décision pendant la soutenance
 
-Le pilote manipule. Le vérificateur contrôle les données, les identifiants et le protocole. Le rapporteur tient le journal et prépare l’explication. Changez de rôle après la référence puis après la première amélioration. Chaque étudiant écrit une décision personnelle et la preuve qui la soutient. Je peux interroger chacun sur le split, la métrique ou une erreur. Copilot peut vous aider à écrire du code. Vous restez responsables de son fonctionnement et de son explication.
+Dans chaque binôme, le pilote manipule et le vérificateur contrôle le protocole tout en tenant le journal. Échangez les rôles après la référence puis après la première amélioration. Chacun doit expliquer le split, la métrique et une décision. Copilot peut aider à écrire du code. Vous restez responsables de son fonctionnement et de son explication.
 
 ### Vocabulaire
 
@@ -538,13 +538,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Nous allons écouter les quatre groupes. Le chronomètre sert à donner le même temps à chacun. Pendant un passage, les autres écrivent une question qui porte sur QUID. Nous cherchons à comprendre la démarche et à identifier une limite constructive. Je peux adresser une question à n’importe quel membre. Les scores entre compétitions ne servent pas à classer les groupes. La qualité de l’explication dépend de la cohérence du protocole et des preuves.
+Nous écoutons le binôme 1. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 Une question constructive cherche une précision qui peut changer l’interprétation du résultat.
 
-Question à expliquer : Que regarder avant de juger un score ?
+Question à expliquer : Pourquoi votre split représente-t-il les cas futurs visés ?
 
 ## 38. Binôme 2 : présentez votre QUID — Oral 2
 
@@ -553,13 +553,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Inviter le premier groupe. Pendant la présentation, noter une preuve pour chaque lettre de QUID. À quinze minutes, ouvrir cinq minutes de questions. Demander à un membre qui a moins parlé : pourquoi votre split représente-t-il les cas que vous voulez prédire ? Si la réponse manque, faire reformuler avec un exemple de ligne. Terminer en citant un point solide et une amélioration précise. Ne pas comparer son score à celui d’une autre compétition.
+Nous écoutons le binôme 2. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 Le lien entre univers et split indique sur quels cas nouveaux l’évaluation est informative.
 
-Question à expliquer : Pourquoi ce split ?
+Question à expliquer : Quelle expérience a changé votre décision ?
 
 ## 39. Binôme 3 : présentez votre QUID — Oral 3
 
@@ -568,13 +568,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Inviter le deuxième groupe. Je cherche une comparaison dont les deux lignes du tableau utilisent la même métrique et les mêmes observations. Si le protocole a changé, demander ce qui reste interprétable. Faire parler le membre chargé de la vérification. La question principale est : quelle expérience a changé votre avis ? Une expérience négative bien comprise peut être une bonne réponse. Donner un retour court lié à la preuve montrée.
+Nous écoutons le binôme 3. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 Une interprétation précise indique ce que le résultat permet et ne permet pas de conclure.
 
-Question à expliquer : Quelle expérience a changé votre décision ?
+Question à expliquer : Votre modèle améliore-t-il la référence avec le même protocole ?
 
 ## 40. Binôme 4 : présentez votre QUID — Oral 4
 
@@ -583,13 +583,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Inviter le troisième groupe. Demander pourquoi le choix final est cohérent avec leur règle initiale. Un score légèrement inférieur peut être acceptable si le groupe avait annoncé un critère de coût ou de simplicité et le mesure. Si les critères ont évolué, le groupe doit le reconnaître et expliquer pourquoi. Demander à un autre membre de commenter une erreur concrète. Valoriser la précision plutôt que la certitude.
+Nous écoutons le binôme 4. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 Le coût peut inclure le temps, la mémoire et le nombre d’entraînements réalisés.
 
-Question à expliquer : Quel compromis avez-vous effectivement mesuré ?
+Question à expliquer : Quel compromis de qualité et de coût avez-vous mesuré ?
 
 ## 41. Binôme 5 : présentez votre QUID — Oral 5
 
@@ -598,13 +598,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Inviter le quatrième groupe. Demander ce qu’il faudrait encore vérifier avant un usage réel. Une compétition peut fournir un objectif simplifié et des données sélectionnées. Un score ne détermine pas automatiquement une action responsable. Faire préciser la prochaine expérience, son coût et son critère de réussite. Terminer par un retour sur la cohérence de QUID et la qualité des preuves.
+Nous écoutons le binôme 5. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 L’incertitude désigne ce que les données et l’expérience présentes ne permettent pas de trancher.
 
-Question à expliquer : Quelle prochaine expérience serait la plus informative ?
+Question à expliquer : Comment expliquez-vous un désaccord entre score local et public ?
 
 ## 42. Binôme 6 : présentez votre QUID — Oral 6
 
@@ -613,13 +613,13 @@ Question et univers
 Indicateurs, référence et expériences
 Décision, preuves et limites
 
-Nous disposons de cinq minutes pour mettre les quatre démarches en regard. Je demande un exemple réel de changement d’avis. Nous comparons les raisonnements, sans aligner les scores bruts entre compétitions. Faire nommer un choix transférable au prochain problème : séparer par groupe, vérifier une colonne, limiter un calcul ou conserver un essai échoué. Si un thème est absent des projets, le rappeler sans prétendre qu’il a été démontré aujourd’hui.
+Nous écoutons le binôme 6. Présentez votre Question, votre Univers, vos Indicateurs et votre Décision. Montrez la référence, les expériences et le statut réel de la soumission. Chacun explique une décision. À dix minutes, nous passons aux questions pendant cinq minutes. Les autres binômes notent une question sur le protocole ou une limite. Nous comparons les démarches, sans classer les scores bruts de compétitions différentes.
 
 ### Vocabulaire
 
 Un apprentissage transférable est une règle de raisonnement réutilisable après vérification du contexte.
 
-Question à expliquer : Quelle décision feriez-vous autrement au prochain projet ?
+Question à expliquer : Quelle expérience ferait changer votre décision finale ?
 
 ## 43. Revenez à votre QUID initial — Bilan
 
